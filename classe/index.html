@@ -84,66 +84,59 @@ function juger(txt, oks){
 var isAr = function(s){ return /[؀-ۿ]/.test(s); };
 var client = supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:false }, realtime:{ params:{ eventsPerSecond: 20 } } });
 
-/* ───────── Questions du cours 5 (dimanche 29/11/2026) : révision, Où habites-tu ?, l’adresse, la famille, traduction.
+/* ───────── Questions du cours 5 (dimanche 29/11/2026) : révision, manuel p. 9 Me présenter, p. 10 Ma famille, traduction.
    Les questions du cours 4 sont gardées dans cours-fle/cours4-26-11/classe-cours4.html */
 var TR = 'Traduis en français · ترجمي إلى الفرنسية', LET = 'Écris le nombre en lettres · اكتبي الرقم بالحروف',
     QCM = 'Clique sur la bonne réponse · اختاري الجواب الصحيح', CTR = 'Clique sur la bonne traduction · اختاري الترجمة الصحيحة',
     COMP = 'Complète · أكملي', ECN = '🎧 Écoute et clique sur le nombre · استمعي واختاري الرقم', ECM = '🎧 Écoute et clique sur le mot · استمعي واختاري الكلمة';
-var FAM = '<span style="font-size:22px">🌳 Samir (le père) · Leïla (la mère)<br>Amal · Karim (le frère) · Sana (la sœur)</span><br>';
+var FAM = '<span style="font-size:22px">Samir (le père, 50 ans) · Leïla (la mère, 40 ans)<br>Amal · Omar (le frère, 20 ans) · Sana (la sœur, 12 ans)</span><br>';
 var QUESTIONS = [
   /* Révision */
   {g:'Révision', consigne:CTR, texte:'كم عمركِ؟', choix:['Comment vas-tu ?','Quel âge as-tu ?','Comment t’appelles-tu ?'], ok:['Quel âge as-tu ?'], rep:'Quel âge as-tu ?'},
-  {g:'Révision', consigne:QCM, texte:'Quelle phrase est juste ?<br>أيّ جملة صحيحة؟', choix:['Je suis vingt ans.','J’ai vingt ans.'], ok:['J’ai vingt ans.'], rep:'J’ai vingt ans.'},
   {g:'Révision', consigne:CTR, texte:'هل يمكنكِ تهجئة اسمكِ؟', choix:['Peux-tu épeler ton prénom ?','Peux-tu répéter ?','Comment vas-tu ?'], ok:['Peux-tu épeler ton prénom ?'], rep:'Peux-tu épeler ton prénom ?'},
   {g:'Révision', consigne:ECN, texte:'🎧', dire:'trente-cinq', choix:['25','35','15'], ok:['35'], rep:'35 (trente-cinq)'},
   {g:'Révision', consigne:ECN, texte:'🎧', dire:'quarante', choix:['4','14','40'], ok:['40'], rep:'40 (quarante)'},
   {g:'Révision', consigne:'🎧 Écoute le calcul. Écris la réponse en chiffres · استمعي واكتبي الجواب', texte:'🎧 ➕', dire:'vingt plus dix, égal ?', ok:['30','trente'], rep:'20 + 10 = 30'},
   {g:'Révision', consigne:LET, texte:'10', ok:['dix'], rep:'dix'},
-  /* Où habites-tu ? */
-  {g:'Cours 5 · Où habites-tu ?', consigne:CTR, texte:'أين تسكنين؟', choix:['Quel âge as-tu ?','Où habites-tu ?','Comment t’appelles-tu ?'], ok:['Où habites-tu ?'], rep:'Où habites-tu ?'},
-  {g:'Cours 5 · Où habites-tu ?', consigne:CTR, texte:'أسكن في غزة.', choix:['J’habite en Gaza.','Je suis Gaza.','J’habite à Gaza.'], ok:['J’habite à Gaza.'], rep:'J’habite à Gaza.'},
-  {g:'Cours 5 · Où habites-tu ?', consigne:COMP, texte:'J’habite ……… Gaza.', choix:['à','en'], ok:['à'], rep:'J’habite à Gaza. (une ville → à)'},
-  {g:'Cours 5 · Où habites-tu ?', consigne:COMP, texte:'J’habite ……… Palestine.', choix:['à','en'], ok:['en'], rep:'J’habite en Palestine. (un pays → en)'},
-  {g:'Cours 5 · Où habites-tu ?', consigne:COMP, texte:'J’habite ……… Paris, ……… France.', choix:['en … à','à … en'], ok:['à … en'], rep:'J’habite à Paris, en France.'},
-  {g:'Cours 5 · Où habites-tu ?', consigne:QCM, texte:'« Tu habites où ? »<br>La réponse = ?', choix:['J’ai vingt ans.','J’habite à Gaza.','Ça va bien.'], ok:['J’habite à Gaza.'], rep:'J’habite à Gaza.'},
-  /* L’adresse */
-  {g:'Cours 5 · L’adresse', consigne:CTR, texte:'ما عنوانكِ؟', choix:['Quelle est ton adresse ?','Où habites-tu ?','Quel âge as-tu ?'], ok:['Quelle est ton adresse ?'], rep:'Quelle est ton adresse ?'},
-  {g:'Cours 5 · L’adresse', consigne:CTR, texte:'الشارع', choix:['la ville','la rue','le numéro'], ok:['la rue'], rep:'la rue'},
-  {g:'Cours 5 · L’adresse', consigne:CTR, texte:'المدينة', choix:['la ville','l’adresse','la rue'], ok:['la ville'], rep:'la ville'},
-  {g:'Cours 5 · L’adresse', consigne:QCM, texte:'25, rue Omar-al-Mokhtar, Gaza<br><b>25</b> = ?', choix:['la rue','la ville','le numéro'], ok:['le numéro'], rep:'25 = le numéro'},
-  {g:'Cours 5 · L’adresse', consigne:ECM, texte:'🎧 🔤', dire:'R – U – E', choix:['ROUE','RUE','RUSE'], ok:['RUE'], rep:'RUE'},
-  {g:'Cours 5 · L’adresse', consigne:ECM, texte:'🎧 🔤', dire:'V – I – double L – E', choix:['VILE','VIELLE','VILLE'], ok:['VILLE'], rep:'VILLE'},
-  {g:'Cours 5 · L’adresse', consigne:QCM, texte:'« Quelle est ton adresse ? »<br>La réponse = ?', choix:['Je m’appelle Amal.','Mon adresse, c’est : 7, rue des Oliviers.','J’ai sept ans.'], ok:['Mon adresse, c’est : 7, rue des Oliviers.'], rep:'Mon adresse, c’est : 7, rue des Oliviers.'},
-  /* La famille */
-  {g:'Cours 5 · La famille', consigne:CTR, texte:'أبي', choix:['ma mère','mon frère','mon père'], ok:['mon père'], rep:'mon père'},
-  {g:'Cours 5 · La famille', consigne:CTR, texte:'أختي', choix:['ma sœur','ma mère','mon frère'], ok:['ma sœur'], rep:'ma sœur'},
-  {g:'Cours 5 · La famille', consigne:CTR, texte:'أمي', choix:['mon père','ma mère','ma sœur'], ok:['ma mère'], rep:'ma mère'},
-  {g:'Cours 5 · La famille', consigne:CTR, texte:'أخي', choix:['mon frère','mon père','ma sœur'], ok:['mon frère'], rep:'mon frère'},
-  {g:'Cours 5 · La famille', consigne:COMP, texte:'……… père', choix:['ma','mon'], ok:['mon'], rep:'mon père'},
-  {g:'Cours 5 · La famille', consigne:COMP, texte:'……… sœur', choix:['mon','ma'], ok:['ma'], rep:'ma sœur'},
-  {g:'Cours 5 · La famille', consigne:COMP, texte:'……… mère', choix:['ma','mon'], ok:['ma'], rep:'ma mère'},
-  {g:'Cours 5 · La famille', consigne:COMP, texte:'Karim a vingt ans.<br>→ ……… a vingt ans.', choix:['Elle','Il'], ok:['Il'], rep:'Il a vingt ans.'},
-  {g:'Cours 5 · La famille', consigne:COMP, texte:'Sana a dix ans.<br>→ ……… a dix ans.', choix:['Elle','Il'], ok:['Elle'], rep:'Elle a dix ans.'},
-  {g:'Cours 5 · La famille', consigne:CTR, texte:'اسم أبي سمير.', choix:['Ma mère s’appelle Samir.','Mon père s’appelle Samir.','Mon frère s’appelle Samir.'], ok:['Mon père s’appelle Samir.'], rep:'Mon père s’appelle Samir.'},
-  {g:'Cours 5 · La famille', consigne:CTR, texte:'عمرها أربعون سنة.', choix:['Elle a quarante ans.','Il a quarante ans.','Elle est quarante ans.'], ok:['Elle a quarante ans.'], rep:'Elle a quarante ans.'},
-  {g:'Cours 5 · La famille', consigne:'Tu es Amal. Clique sur le bon mot · أنتِ أمل. اختاري', texte:FAM + 'Mon frère s’appelle ………', choix:['Samir','Karim','Sana'], ok:['Karim'], rep:'Mon frère s’appelle Karim.'},
-  {g:'Cours 5 · La famille', consigne:'Tu es Amal. Clique sur le bon mot · أنتِ أمل. اختاري', texte:FAM + 'Ma mère s’appelle ………', choix:['Leïla','Sana','Amal'], ok:['Leïla'], rep:'Ma mère s’appelle Leïla.'},
-  {g:'Cours 5 · La famille', consigne:QCM, texte:'« Comment s’appelle ta sœur ? »<br>La réponse = ?', choix:['Mon père s’appelle Samir.','Ma sœur s’appelle Sana.','J’habite à Gaza.'], ok:['Ma sœur s’appelle Sana.'], rep:'Ma sœur s’appelle Sana.'},
+  /* Manuel p. 9 : Me présenter */
+  {g:'p. 9 · Me présenter', consigne:QCM, texte:'Quelle phrase est juste ?<br>أيّ جملة صحيحة؟', choix:['Je suis 18 ans.','J’ai 18 ans.'], ok:['J’ai 18 ans.'], rep:'J’ai 18 ans.'},
+  {g:'p. 9 · Me présenter', consigne:CTR, texte:'أنا فلسطينية.', choix:['Je parle arabe.','Je suis palestinienne.','J’apprends le français.'], ok:['Je suis palestinienne.'], rep:'Je suis palestinienne.'},
+  {g:'p. 9 · Me présenter', consigne:CTR, texte:'أتكلّم العربية.', choix:['Je parle arabe.','J’apprends le français.','J’habite à Gaza.'], ok:['Je parle arabe.'], rep:'Je parle arabe.'},
+  {g:'p. 9 · Me présenter', consigne:CTR, texte:'أسكن في غزة.', choix:['Je suis Gaza.','J’habite à Gaza.','Je parle Gaza.'], ok:['J’habite à Gaza.'], rep:'J’habite à Gaza.'},
+  {g:'p. 9 · Me présenter', consigne:CTR, texte:'أتعلّم الفرنسية.', choix:['Je parle arabe.','Je suis palestinienne.','J’apprends le français.'], ok:['J’apprends le français.'], rep:'J’apprends le français.'},
+  {g:'p. 9 · Me présenter', consigne:QCM, texte:'Karim est un garçon. Il dit : Je suis…', choix:['palestinienne','palestinien'], ok:['palestinien'], rep:'Je suis palestinien. (une femme : palestinienne)'},
+  {g:'p. 9 · Me présenter', consigne:COMP, texte:'J’habite ……… Gaza.', choix:['à','le','de'], ok:['à'], rep:'J’habite à Gaza.'},
+  {g:'p. 9 · Me présenter', consigne:QCM, texte:'Je … habite → ?', choix:['Je habite','J’habite'], ok:['J’habite'], rep:'J’habite (comme J’ai, J’apprends)'},
+  {g:'p. 9 · Me présenter', consigne:ECM, texte:'🎧 🔤', dire:'A – R – A – B – E', choix:['ARABE','ARBRE','AMAL'], ok:['ARABE'], rep:'ARABE'},
+  /* Manuel p. 10 : Ma famille */
+  {g:'p. 10 · Ma famille', consigne:CTR, texte:'أبي', choix:['ma mère','mon frère','mon père'], ok:['mon père'], rep:'mon père'},
+  {g:'p. 10 · Ma famille', consigne:CTR, texte:'أختي', choix:['ma sœur','ma mère','mon frère'], ok:['ma sœur'], rep:'ma sœur'},
+  {g:'p. 10 · Ma famille', consigne:CTR, texte:'أمي', choix:['mon père','ma mère','ma sœur'], ok:['ma mère'], rep:'ma mère'},
+  {g:'p. 10 · Ma famille', consigne:CTR, texte:'أخي', choix:['mon frère','mon père','ma sœur'], ok:['mon frère'], rep:'mon frère'},
+  {g:'p. 10 · Ma famille (ex. 10)', consigne:COMP, texte:'……… père', choix:['ma','mon'], ok:['mon'], rep:'mon père'},
+  {g:'p. 10 · Ma famille (ex. 10)', consigne:COMP, texte:'……… sœur', choix:['mon','ma'], ok:['ma'], rep:'ma sœur'},
+  {g:'p. 10 · Ma famille (ex. 10)', consigne:COMP, texte:'……… mère', choix:['ma','mon'], ok:['ma'], rep:'ma mère'},
+  {g:'p. 10 · Ma famille (ex. 11)', consigne:COMP, texte:'Omar a 20 ans.<br>→ ……… a 20 ans.', choix:['Elle','Il'], ok:['Il'], rep:'Il a 20 ans.'},
+  {g:'p. 10 · Ma famille (ex. 11)', consigne:COMP, texte:'Leïla a 40 ans.<br>→ ……… a 40 ans.', choix:['Elle','Il'], ok:['Elle'], rep:'Elle a 40 ans.'},
+  {g:'p. 10 · Ma famille', consigne:CTR, texte:'اسم أبي سمير.', choix:['Ma mère s’appelle Samir.','Mon père s’appelle Samir.','Mon frère s’appelle Samir.'], ok:['Mon père s’appelle Samir.'], rep:'Mon père s’appelle Samir.'},
+  {g:'p. 10 · Ma famille', consigne:CTR, texte:'عمرها أربعون سنة.', choix:['Elle a quarante ans.','Il a quarante ans.','Elle est quarante ans.'], ok:['Elle a quarante ans.'], rep:'Elle a quarante ans.'},
+  {g:'p. 10 · Ma famille', consigne:'Tu es Amal. Clique sur le bon mot · أنتِ أمل. اختاري', texte:FAM + 'Mon frère s’appelle ………', choix:['Samir','Omar','Sana'], ok:['Omar'], rep:'Mon frère s’appelle Omar.'},
+  {g:'p. 10 · Ma famille', consigne:'Tu es Amal. Clique sur le bon mot · أنتِ أمل. اختاري', texte:FAM + 'Ma sœur a ……… ans.', choix:['douze','vingt','quarante'], ok:['douze'], rep:'Ma sœur a douze ans.'},
+  {g:'p. 10 · Ma famille', consigne:QCM, texte:'« Comment s’appelle ta sœur ? »<br>La réponse = ?', choix:['Mon père s’appelle Samir.','Ma sœur s’appelle Sana.','J’habite à Gaza.'], ok:['Ma sœur s’appelle Sana.'], rep:'Ma sœur s’appelle Sana.'},
   /* Traduction (écrire) */
-  {g:'Cours 5 · Traduction', consigne:TR, texte:'أسكن في غزة.', ok:['J’habite à Gaza.'], rep:'J’habite à Gaza.'},
-  {g:'Cours 5 · Traduction', consigne:TR, texte:'أبي', ok:['mon père'], rep:'mon père'},
-  {g:'Cours 5 · Traduction', consigne:TR, texte:'أختي', ok:['ma sœur','ma soeur'], rep:'ma sœur'},
-  {g:'Cours 5 · Traduction', consigne:TR, texte:'ما عنوانكِ؟', ok:['Quelle est ton adresse ?'], rep:'Quelle est ton adresse ?'},
-  {g:'Cours 5 · Traduction', consigne:TR, texte:'اسم أمي ليلى.', ok:['Ma mère s’appelle Leïla.','Ma mère s’appelle Leila.','Ma mère s’appelle Layla.'], rep:'Ma mère s’appelle Leïla.'},
-  {g:'Cours 5 · Traduction', consigne:TR, texte:'عمره عشرون سنة.', ok:['Il a vingt ans.','Il a 20 ans.'], rep:'Il a vingt ans.'}
+  {g:'Traduction', consigne:TR, texte:'أسكن في غزة.', ok:['J’habite à Gaza.'], rep:'J’habite à Gaza.'},
+  {g:'Traduction', consigne:TR, texte:'أتكلّم العربية.', ok:['Je parle arabe.'], rep:'Je parle arabe.'},
+  {g:'Traduction', consigne:TR, texte:'أبي', ok:['mon père'], rep:'mon père'},
+  {g:'Traduction', consigne:TR, texte:'أختي', ok:['ma sœur','ma soeur'], rep:'ma sœur'},
+  {g:'Traduction', consigne:TR, texte:'اسم أمي ليلى.', ok:['Ma mère s’appelle Leïla.','Ma mère s’appelle Leila.','Ma mère s’appelle Layla.'], rep:'Ma mère s’appelle Leïla.'},
+  {g:'Traduction', consigne:TR, texte:'عمره عشرون سنة.', ok:['Il a vingt ans.','Il a 20 ans.'], rep:'Il a vingt ans.'}
 ];
 
 var THEMES = [
   ['Révision', '🔁 Révision', 'مراجعة'],
-  ['Cours 5 · Où habites-tu', '🏙️ Où habites-tu ?', 'أين تسكنين؟'],
-  ['Cours 5 · L’adresse', '🏠 L’adresse', 'العنوان'],
-  ['Cours 5 · La famille', '🌳 La famille', 'العائلة'],
-  ['Cours 5 · Traduction', '🌍 Traduction', 'الترجمة'],
+  ['p. 9', '✋ Me présenter', 'أقدّم نفسي'],
+  ['p. 10', '🌳 Ma famille', 'عائلتي'],
+  ['Traduction', '🌍 Traduction', 'الترجمة'],
   ['Questions libres', '✏️ Question du professeur', 'سؤال المعلّمة']];
 function themeDe(g){ for (var i = 0; i < THEMES.length; i++) if (String(g).indexOf(THEMES[i][0]) === 0) return { fr: THEMES[i][1], ar: THEMES[i][2] }; return { fr: g, ar: '' }; }
 function pageDe(g){ var m = /^p\. (\d+)/.exec(g || ''); return m ? +m[1] : 0; }
