@@ -265,6 +265,12 @@ table.voc td.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:r
     <div class="jeu" id="jeuLettres"></div>
   </section>
 
+  <section class="carte" data-k="eou">
+    <h2><span class="n">8</span><span>👂 E, O ou U ? Écoute bien !<span class="ar" lang="ar">E أو O أو U؟ استمعي جيدًا!</span></span></h2>
+    <p class="consigne ar" lang="ar">١٥ مرة: اضغطي على 🔊 ثم اختاري الحرف الذي سمعتِه. يمكنكِ الاستماع عدة مرات.</p>
+    <div class="jeu" id="jeuEOU"></div>
+  </section>
+
   <section class="carte" data-k="bonus">
     <h2><span class="n">⭐</span><span>Bonus : traduis en français.<span class="ar" lang="ar">إضافي: ترجمي إلى الفرنسية.</span></span></h2>
     <p class="consigne ar" lang="ar">١. اكتبي الكلمة بالفرنسية. لكِ ٣ محاولات.</p>
@@ -488,6 +494,14 @@ table.voc td.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:r
     suivant();
   });
 
+  // 8. E, O ou U : 15 écoutes (5 de chaque, mélangées, jamais 3 fois la même à la suite)
+  var aE = actif("jeuEOU");
+  quiz(document.getElementById("jeuEOU"), "eou", function(){
+    var l;
+    do { l = shuffle("EEEEEOOOOOUUUUU".split("")); } while (/(.)\1\1/.test(l.join("")));
+    return l.map(function(x){ return { son: x, ok: x, opts: ["E", "O", "U"] }; });
+  }, function(box, Q){ bouton(box, SND[Q.son], aE); }, "lettres");
+
   // ⭐ bonus 1 : traduction écrite arabe → français (jeudi, dimanche)
   (function(){
     var box = document.getElementById("jeuTrad"), cle = "bonusT";
@@ -553,7 +567,7 @@ table.voc td.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:r
     var q = function(k){ return R[k] && R[k].fini ? "fait ✓ (" + R[k].score + "/" + R[k].total + ")" : "pas fait"; };
     var c = function(k){ return R[k] ? "fait ✓" : "pas fait"; };
     return "1. Nombres appris : " + c("apprendre") + "\n2. Écoute 1 à 10 : " + q("ecoute10") + "\n3. Écoute 17 à 49 : " + q("ecoute49") + "\n4. Nombres en chiffres : " + q("dictee") +
-      "\n5. Ma présentation : " + c("presentation") + "\n6. La famille : " + q("famille") + "\n7. Lettres : " + q("lettres26") + "\n⭐ Bonus : " + (R.bonusT && R.bonusT.fini && R.bonusQ && R.bonusQ.fini ? "fait ✓ (" + (R.bonusT.score + R.bonusQ.score) + "/" + (R.bonusT.total + R.bonusQ.total) + ")" : (R.bonusT || R.bonusQ ? "pas fini" : "pas fait"));
+      "\n5. Ma présentation : " + c("presentation") + "\n6. La famille : " + q("famille") + "\n7. Lettres : " + q("lettres26") + "\n8. E, O ou U : " + q("eou") + "\n⭐ Bonus : " + (R.bonusT && R.bonusT.fini && R.bonusQ && R.bonusQ.fini ? "fait ✓ (" + (R.bonusT.score + R.bonusQ.score) + "/" + (R.bonusT.total + R.bonusQ.total) + ")" : (R.bonusT || R.bonusQ ? "pas fini" : "pas fait"));
   }
   function majEnvoi(){
     var p = prenom.value.trim(), t = texte();
