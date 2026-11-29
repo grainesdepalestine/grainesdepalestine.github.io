@@ -84,94 +84,66 @@ function juger(txt, oks){
 var isAr = function(s){ return /[؀-ۿ]/.test(s); };
 var client = supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:false }, realtime:{ params:{ eventsPerSecond: 20 } } });
 
-/* ───────── Questions du cours 4 */
+/* ───────── Questions du cours 5 (dimanche 29/11/2026) : révision, Où habites-tu ?, l’adresse, la famille, traduction.
+   Les questions du cours 4 sont gardées dans cours-fle/cours4-26-11/classe-cours4.html */
 var TR = 'Traduis en français · ترجمي إلى الفرنسية', LET = 'Écris le nombre en lettres · اكتبي الرقم بالحروف',
-    ECO = '🎧 Écoute et écris le nombre en chiffres · استمعي واكتبي الرقم', QCM = 'Clique sur la bonne réponse · اختاري الجواب الصحيح',
-    EPE = '🎧 Écoute. Écris le prénom épelé · استمعي واكتبي الاسم', COMP = 'Complète · أكملي';
+    QCM = 'Clique sur la bonne réponse · اختاري الجواب الصحيح', CTR = 'Clique sur la bonne traduction · اختاري الترجمة الصحيحة',
+    COMP = 'Complète · أكملي', ECN = '🎧 Écoute et clique sur le nombre · استمعي واختاري الرقم', ECM = '🎧 Écoute et clique sur le mot · استمعي واختاري الكلمة';
+var FAM = '<span style="font-size:22px">🌳 Samir (le père) · Leïla (la mère)<br>Amal · Karim (le frère) · Sana (la sœur)</span><br>';
 var QUESTIONS = [
-  /* p. 3 : les mots pour saluer */
-  {g:'p. 3 · Saluer (ex. 1)', consigne:'Bonjour ou Bonsoir ? Regarde l’heure · انظري إلى الساعة', texte:'☀️ 9 h', choix:['Bonjour !','Bonsoir !'], ok:['Bonjour !'], rep:'Bonjour !'},
-  {g:'p. 3 · Saluer (ex. 1)', consigne:'Bonjour ou Bonsoir ? Regarde l’heure · انظري إلى الساعة', texte:'🌙 20 h', choix:['Bonjour !','Bonsoir !'], ok:['Bonsoir !'], rep:'Bonsoir !'},
-  {g:'p. 3 · Saluer (ex. 1)', consigne:'Bonjour ou Bonsoir ? Regarde l’heure · انظري إلى الساعة', texte:'☀️ 14 h', choix:['Bonsoir !','Bonjour !'], ok:['Bonjour !'], rep:'Bonjour !'},
-  {g:'p. 3 · Saluer (ex. 1)', consigne:'Bonjour ou Bonsoir ? Regarde l’heure · انظري إلى الساعة', texte:'🌙 21 h', choix:['Bonsoir !','Bonjour !'], ok:['Bonsoir !'], rep:'Bonsoir !'},
-  {g:'p. 3 · Saluer', consigne:QCM, texte:'✋ Avec une amie, je dis…', choix:['Merci !','Salut !','Pardon ?'], ok:['Salut !'], rep:'Salut !'},
-  {g:'p. 3 · Saluer', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'مع السلامة', choix:['Merci !','Au revoir !','Bonjour !'], ok:['Au revoir !'], rep:'Au revoir !'},
-  {g:'p. 3 · Saluer', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'شكرًا', choix:['Merci !','Pardon ?','Salut !'], ok:['Merci !'], rep:'Merci !'},
-  {g:'p. 3 · Saluer', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'من فضلك', choix:['Pardon ?','Enchanté !','S’il vous plaît'], ok:['S’il vous plaît'], rep:'S’il vous plaît'},
-  {g:'p. 3 · Saluer', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'عفوًا؟ لم أفهم.', choix:['Pardon ?','Merci !','Au revoir !'], ok:['Pardon ?'], rep:'Pardon ?'},
-  {g:'p. 3 · Saluer', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'تشرّفنا!', choix:['Bonsoir !','Enchanté !','Merci !'], ok:['Enchanté !'], rep:'Enchanté !'},
-  /* p. 4 : Karim et Youssef, exercice 2 */
-  {g:'p. 4 · Le dialogue (ex. 2)', consigne:COMP, texte:'Omar : Bonjour ! Je ……… Omar.', choix:['toi','m’appelle','Enchanté'], ok:['m’appelle'], rep:'Je m’appelle Omar.'},
-  {g:'p. 4 · Le dialogue (ex. 2)', consigne:COMP, texte:'Omar : Et ……… ?', choix:['m’appelle','Enchanté','toi'], ok:['toi'], rep:'Et toi ?'},
-  {g:'p. 4 · Le dialogue (ex. 2)', consigne:COMP, texte:'Sami : Je m’appelle Sami.<br>Omar : ……… !', choix:['Enchanté','toi','m’appelle'], ok:['Enchanté'], rep:'Enchanté !'},
-  /* p. 5 : le dialogue */
-  {g:'p. 5 · Comment tu t’appelles ?', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'ما اسمكِ؟', choix:['Comment vas-tu ?','Tu as quel âge ?','Comment tu t’appelles ?'], ok:['Comment tu t’appelles ?'], rep:'Comment tu t’appelles ?'},
-  {g:'p. 5 · Comment tu t’appelles ?', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'اسمي …', choix:['Je m’appelle …','J’ai … ans.','Je suis …'], ok:['Je m’appelle …'], rep:'Je m’appelle …'},
-  {g:'p. 5 · Comment tu t’appelles ?', consigne:QCM, texte:'Enchanté ! → … ?', choix:['Au revoir !','Moi aussi !','Merci !'], ok:['Moi aussi !'], rep:'Moi aussi !'},
-  {g:'p. 5 · Comment tu t’appelles ?', consigne:QCM, texte:'Youssef Haddad<br>Le prénom = ?', choix:['Haddad','Youssef'], ok:['Youssef'], rep:'Youssef = le prénom · Haddad = le nom'},
-  {g:'p. 5 · Comment tu t’appelles ?', consigne:QCM, texte:'🏛️ À la mairie, je dis…', choix:['le prénom','le prénom + le nom'], ok:['le prénom + le nom'], rep:'À la mairie : le prénom + le nom'},
-  /* p. 6 : épeler son nom */
-  {g:'p. 6 · Épeler (ex. 4)', consigne:'🎧 Écoute et clique sur le prénom · استمعي واختاري الاسم', texte:'🎧 🔤', dire:'S – A – M – I', choix:['SANA','SAMI','SALIM'], ok:['SAMI'], rep:'SAMI'},
-  {g:'p. 6 · Épeler (ex. 4)', consigne:'🎧 Écoute et clique sur le prénom · استمعي واختاري الاسم', texte:'🎧 🔤', dire:'A – M – A – L', choix:['AMAL','AMAR','AMEL'], ok:['AMAL'], rep:'AMAL'},
-  {g:'p. 6 · Épeler (ex. 4)', consigne:'🎧 Écoute et clique sur le prénom · استمعي واختاري الاسم', texte:'🎧 🔤', dire:'K – A – R – I – M', choix:['KARINE','KAMIL','KARIM'], ok:['KARIM'], rep:'KARIM'},
-  {g:'p. 6 · Épeler (ex. 4)', consigne:'🎧 Écoute et clique sur le prénom · استمعي واختاري الاسم', texte:'🎧 🔤', dire:'Y – O – U – double S – E – F', choix:['YOUSSEF','YOUNES','YOUSRA'], ok:['YOUSSEF'], rep:'YOUSSEF'},
-  {g:'p. 6 · Les lettres pièges', consigne:'🎧 Écoute la lettre et clique dessus · استمعي واختاري الحرف', texte:'🎧 🔤', dire:'E', choix:['I','E','A'], ok:['E'], rep:'E'},
-  {g:'p. 6 · Les lettres pièges', consigne:'🎧 Écoute la lettre et clique dessus · استمعي واختاري الحرف', texte:'🎧 🔤', dire:'I', choix:['E','Y','I'], ok:['I'], rep:'I'},
-  {g:'p. 6 · Les lettres pièges', consigne:'🎧 Écoute la lettre et clique dessus · استمعي واختاري الحرف', texte:'🎧 🔤', dire:'G', choix:['G','J'], ok:['G'], rep:'G'},
-  {g:'p. 6 · Les lettres pièges', consigne:'🎧 Écoute la lettre et clique dessus · استمعي واختاري الحرف', texte:'🎧 🔤', dire:'J', choix:['G','J'], ok:['J'], rep:'J'},
-  /* p. 7 : Comment vas-tu ? */
-  {g:'p. 7 · Comment vas-tu ? (ex. 5)', consigne:'Comment vas-tu ? Regarde l’image et clique · انظري إلى الصورة واختاري', texte:'🌡️', choix:['Ça va bien.','Je suis malade.','Je suis fatiguée.'], ok:['Je suis malade.'], rep:'Je suis malade.'},
-  {g:'p. 7 · Comment vas-tu ? (ex. 5)', consigne:'Comment vas-tu ? Regarde l’image et clique · انظري إلى الصورة واختاري', texte:'👍', choix:['Ça va bien.','Ça va mal.','Je suis malade.'], ok:['Ça va bien.'], rep:'Ça va bien.'},
-  {g:'p. 7 · Comment vas-tu ? (ex. 5)', consigne:'Comment vas-tu ? Regarde l’image et clique · انظري إلى الصورة واختاري', texte:'💤', choix:['Ça va mal.','Ça va bien.','Je suis fatiguée.'], ok:['Je suis fatiguée.'], rep:'Je suis fatiguée.'},
-  {g:'p. 7 · Comment vas-tu ? (ex. 5)', consigne:'Comment vas-tu ? Regarde l’image et clique · انظري إلى الصورة واختاري', texte:'👎', choix:['Je suis fatiguée.','Ça va mal.','Ça va bien.'], ok:['Ça va mal.'], rep:'Ça va mal.'},
-  {g:'p. 7 · Comment vas-tu ?', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'كيف حالكِ؟', choix:['Comment vas-tu ?','Comment tu t’appelles ?','Au revoir !'], ok:['Comment vas-tu ?'], rep:'Comment vas-tu ?'},
-  {g:'p. 7 · Comment vas-tu ?', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'بخير، شكرًا. وأنتِ؟', choix:['Je suis malade. Et toi ?','Ça va bien, merci. Et toi ?','Je m’appelle Amal.'], ok:['Ça va bien, merci. Et toi ?'], rep:'Ça va bien, merci. Et toi ?'},
-  /* p. 8 : les nombres */
-  {g:'p. 8 · Les nombres', consigne:QCM, texte:'7 = ?', choix:['six','sept','cinq'], ok:['sept'], rep:'sept'},
-  {g:'p. 8 · Les nombres', consigne:LET, texte:'4', ok:['quatre'], rep:'quatre'},
-  {g:'p. 8 · Les nombres', consigne:'Clique sur le bon mot · اختاري الكلمة الصحيحة', texte:'9', choix:['six','dix','neuf'], ok:['neuf'], rep:'neuf'},
-  {g:'p. 8 · Les nombres', consigne:'🎧 Écoute et clique sur le nombre · استمعي واختاري الرقم', texte:'🎧', dire:'huit', choix:['8','7','18'], ok:['8'], rep:'8 (huit)'},
-  {g:'p. 8 · Les nombres', consigne:'🎧 Écoute et clique sur le nombre · استمعي واختاري الرقم', texte:'🎧', dire:'dix', choix:['6','10','2'], ok:['10'], rep:'10 (dix)'},
-  {g:'p. 8 · Les nombres', consigne:'🎧 Écoute le calcul. Écris la réponse en chiffres · استمعي واكتبي الجواب', texte:'🎧 ➕', dire:'deux plus trois, égal ?', ok:['5','cinq'], rep:'2 + 3 = 5'},
-  {g:'p. 8 · Les nombres', consigne:QCM, texte:'19 = ?', choix:['dix-neuf','neuf','vingt-neuf'], ok:['dix-neuf'], rep:'dix-neuf'},
-  {g:'p. 8 · Les nombres (ex. 6)', consigne:'Clique sur le bon mot · اختاري الكلمة الصحيحة', texte:'12', choix:['douze','deux','onze'], ok:['douze'], rep:'douze'},
-  {g:'p. 8 · Les nombres (ex. 6)', consigne:'Clique sur le bon mot · اختاري الكلمة الصحيحة', texte:'15', choix:['quatorze','cinq','quinze'], ok:['quinze'], rep:'quinze'},
-  {g:'p. 8 · Les nombres (ex. 6)', consigne:'Clique sur le bon mot · اختاري الكلمة الصحيحة', texte:'20', choix:['vingt','deux','dix'], ok:['vingt'], rep:'vingt'},
-  {g:'p. 8 · Les nombres (ex. 6)', consigne:'Clique sur le bon mot · اختاري الكلمة الصحيحة', texte:'25', choix:['vingt-six','vingt-cinq','quinze'], ok:['vingt-cinq'], rep:'vingt-cinq'},
-  {g:'p. 8 · Les nombres (ex. 7)', consigne:'🎧 Écoute et clique sur le nombre · استمعي واختاري الرقم', texte:'🎧 1', dire:'dix-sept', choix:['17','7','27'], ok:['17'], rep:'17 (dix-sept)'},
-  {g:'p. 8 · Les nombres (ex. 7)', consigne:'🎧 Écoute et clique sur le nombre · استمعي واختاري الرقم', texte:'🎧 2', dire:'six', choix:['10','16','6'], ok:['6'], rep:'6 (six)'},
-  {g:'p. 8 · Les nombres (ex. 7)', consigne:'🎧 Écoute et clique sur le nombre · استمعي واختاري الرقم', texte:'🎧 3', dire:'vingt-deux', choix:['22','12','2'], ok:['22'], rep:'22 (vingt-deux)'},
-  {g:'p. 8 · Les nombres (ex. 7)', consigne:'🎧 Écoute et clique sur le nombre · استمعي واختاري الرقم', texte:'🎧 4', dire:'trente', choix:['13','30','3'], ok:['30'], rep:'30 (trente)'},
-  {g:'p. 8 · Tu as quel âge ?', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'كم عمركِ؟', choix:['Tu as quel âge ?','Comment vas-tu ?','Comment tu t’appelles ?'], ok:['Tu as quel âge ?'], rep:'Tu as quel âge ?'},
-  {g:'p. 8 · Tu as quel âge ?', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'عمري ٢٠ سنة.', choix:['Je suis vingt ans.','J’ai vingt ans.','J’ai deux ans.'], ok:['J’ai vingt ans.'], rep:'J’ai vingt ans.'},
-  /* p. 9 : me présenter */
-  {g:'p. 9 · Me présenter', consigne:QCM, texte:'Quelle phrase est juste ?<br>أيّ جملة صحيحة؟', choix:['Je suis 18 ans.','J’ai 18 ans.'], ok:['J’ai 18 ans.'], rep:'J’ai 18 ans.'},
-  {g:'p. 9 · Me présenter', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'أنا فلسطينية.', choix:['Je parle arabe.','Je suis palestinienne.','J’apprends le français.'], ok:['Je suis palestinienne.'], rep:'Je suis palestinienne.'},
-  {g:'p. 9 · Me présenter', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'أتكلّم العربية.', choix:['Je parle arabe.','J’apprends le français.','Je suis palestinienne.'], ok:['Je parle arabe.'], rep:'Je parle arabe.'},
-  {g:'p. 9 · Me présenter', consigne:'Clique sur la bonne traduction · اختاري الترجمة الصحيحة', texte:'أتعلّم الفرنسية.', choix:['Je suis palestinienne.','Je parle arabe.','J’apprends le français.'], ok:['J’apprends le français.'], rep:'J’apprends le français.'},
-  {g:'p. 9 · Me présenter', consigne:QCM, texte:'Karim est un garçon. Il dit : Je suis…', choix:['palestinienne','palestinien'], ok:['palestinien'], rep:'Je suis palestinien. (une fille : palestinienne)'},
-  {g:'p. 9 · Tu es Karim (ex. 9)', consigne:'Tu es Karim (19 ans). Clique sur le bon mot · أنتِ كريم. اختاري', texte:'J’ai ……… ans.', choix:['neuf','dix-neuf','dix-huit'], ok:['dix-neuf'], rep:'J’ai dix-neuf ans.'},
-  {g:'p. 9 · Tu es Karim (ex. 9)', consigne:'Tu es Karim. Clique sur le bon mot · أنتِ كريم. اختاري', texte:'Je parle ………', choix:['palestinien','arabe','Gaza'], ok:['arabe'], rep:'Je parle arabe.'},
-  /* p. 10 : à l'accueil de la mairie */
-  {g:'p. 10 · À la mairie (ex. 10)', consigne:'Qui parle ? · من يتكلّم؟', texte:'« Comment vous appelez-vous ? »', choix:['Youssef','Mme Martin'], ok:['Mme Martin'], rep:'Mme Martin'},
-  {g:'p. 10 · À la mairie (ex. 10)', consigne:'Qui parle ? · من يتكلّم؟', texte:'« Je m’appelle Youssef Haddad. »', choix:['Mme Martin','Youssef'], ok:['Youssef'], rep:'Youssef'},
-  {g:'p. 10 · À la mairie (ex. 10)', consigne:'Qui parle ? · من يتكلّم؟', texte:'« Pouvez-vous épeler votre nom ? »', choix:['Youssef','Mme Martin'], ok:['Mme Martin'], rep:'Mme Martin'},
-  {g:'p. 10 · À la mairie (ex. 10)', consigne:'Qui parle ? · من يتكلّم؟', texte:'« Prenez un ticket et veuillez patienter. »', choix:['Mme Martin','Youssef'], ok:['Mme Martin'], rep:'Mme Martin'},
-  {g:'p. 10 · À la mairie', consigne:'🎧 Écoute et clique sur le prénom · استمعي واختاري الاسم'.replace('prénom','nom'), texte:'🎧 🔤', dire:'H – A – double D – A – D', choix:['HADAD','HADDAD','HAMMAD'], ok:['HADDAD'], rep:'HADDAD'}
+  /* Révision */
+  {g:'Révision', consigne:CTR, texte:'كم عمركِ؟', choix:['Comment vas-tu ?','Quel âge as-tu ?','Comment t’appelles-tu ?'], ok:['Quel âge as-tu ?'], rep:'Quel âge as-tu ?'},
+  {g:'Révision', consigne:QCM, texte:'Quelle phrase est juste ?<br>أيّ جملة صحيحة؟', choix:['Je suis vingt ans.','J’ai vingt ans.'], ok:['J’ai vingt ans.'], rep:'J’ai vingt ans.'},
+  {g:'Révision', consigne:CTR, texte:'هل يمكنكِ تهجئة اسمكِ؟', choix:['Peux-tu épeler ton prénom ?','Peux-tu répéter ?','Comment vas-tu ?'], ok:['Peux-tu épeler ton prénom ?'], rep:'Peux-tu épeler ton prénom ?'},
+  {g:'Révision', consigne:ECN, texte:'🎧', dire:'trente-cinq', choix:['25','35','15'], ok:['35'], rep:'35 (trente-cinq)'},
+  {g:'Révision', consigne:ECN, texte:'🎧', dire:'quarante', choix:['4','14','40'], ok:['40'], rep:'40 (quarante)'},
+  {g:'Révision', consigne:'🎧 Écoute le calcul. Écris la réponse en chiffres · استمعي واكتبي الجواب', texte:'🎧 ➕', dire:'vingt plus dix, égal ?', ok:['30','trente'], rep:'20 + 10 = 30'},
+  {g:'Révision', consigne:LET, texte:'10', ok:['dix'], rep:'dix'},
+  /* Où habites-tu ? */
+  {g:'Cours 5 · Où habites-tu ?', consigne:CTR, texte:'أين تسكنين؟', choix:['Quel âge as-tu ?','Où habites-tu ?','Comment t’appelles-tu ?'], ok:['Où habites-tu ?'], rep:'Où habites-tu ?'},
+  {g:'Cours 5 · Où habites-tu ?', consigne:CTR, texte:'أسكن في غزة.', choix:['J’habite en Gaza.','Je suis Gaza.','J’habite à Gaza.'], ok:['J’habite à Gaza.'], rep:'J’habite à Gaza.'},
+  {g:'Cours 5 · Où habites-tu ?', consigne:COMP, texte:'J’habite ……… Gaza.', choix:['à','en'], ok:['à'], rep:'J’habite à Gaza. (une ville → à)'},
+  {g:'Cours 5 · Où habites-tu ?', consigne:COMP, texte:'J’habite ……… Palestine.', choix:['à','en'], ok:['en'], rep:'J’habite en Palestine. (un pays → en)'},
+  {g:'Cours 5 · Où habites-tu ?', consigne:COMP, texte:'J’habite ……… Paris, ……… France.', choix:['en … à','à … en'], ok:['à … en'], rep:'J’habite à Paris, en France.'},
+  {g:'Cours 5 · Où habites-tu ?', consigne:QCM, texte:'« Tu habites où ? »<br>La réponse = ?', choix:['J’ai vingt ans.','J’habite à Gaza.','Ça va bien.'], ok:['J’habite à Gaza.'], rep:'J’habite à Gaza.'},
+  /* L’adresse */
+  {g:'Cours 5 · L’adresse', consigne:CTR, texte:'ما عنوانكِ؟', choix:['Quelle est ton adresse ?','Où habites-tu ?','Quel âge as-tu ?'], ok:['Quelle est ton adresse ?'], rep:'Quelle est ton adresse ?'},
+  {g:'Cours 5 · L’adresse', consigne:CTR, texte:'الشارع', choix:['la ville','la rue','le numéro'], ok:['la rue'], rep:'la rue'},
+  {g:'Cours 5 · L’adresse', consigne:CTR, texte:'المدينة', choix:['la ville','l’adresse','la rue'], ok:['la ville'], rep:'la ville'},
+  {g:'Cours 5 · L’adresse', consigne:QCM, texte:'25, rue Omar-al-Mokhtar, Gaza<br><b>25</b> = ?', choix:['la rue','la ville','le numéro'], ok:['le numéro'], rep:'25 = le numéro'},
+  {g:'Cours 5 · L’adresse', consigne:ECM, texte:'🎧 🔤', dire:'R – U – E', choix:['ROUE','RUE','RUSE'], ok:['RUE'], rep:'RUE'},
+  {g:'Cours 5 · L’adresse', consigne:ECM, texte:'🎧 🔤', dire:'V – I – double L – E', choix:['VILE','VIELLE','VILLE'], ok:['VILLE'], rep:'VILLE'},
+  {g:'Cours 5 · L’adresse', consigne:QCM, texte:'« Quelle est ton adresse ? »<br>La réponse = ?', choix:['Je m’appelle Amal.','Mon adresse, c’est : 7, rue des Oliviers.','J’ai sept ans.'], ok:['Mon adresse, c’est : 7, rue des Oliviers.'], rep:'Mon adresse, c’est : 7, rue des Oliviers.'},
+  /* La famille */
+  {g:'Cours 5 · La famille', consigne:CTR, texte:'أبي', choix:['ma mère','mon frère','mon père'], ok:['mon père'], rep:'mon père'},
+  {g:'Cours 5 · La famille', consigne:CTR, texte:'أختي', choix:['ma sœur','ma mère','mon frère'], ok:['ma sœur'], rep:'ma sœur'},
+  {g:'Cours 5 · La famille', consigne:CTR, texte:'أمي', choix:['mon père','ma mère','ma sœur'], ok:['ma mère'], rep:'ma mère'},
+  {g:'Cours 5 · La famille', consigne:CTR, texte:'أخي', choix:['mon frère','mon père','ma sœur'], ok:['mon frère'], rep:'mon frère'},
+  {g:'Cours 5 · La famille', consigne:COMP, texte:'……… père', choix:['ma','mon'], ok:['mon'], rep:'mon père'},
+  {g:'Cours 5 · La famille', consigne:COMP, texte:'……… sœur', choix:['mon','ma'], ok:['ma'], rep:'ma sœur'},
+  {g:'Cours 5 · La famille', consigne:COMP, texte:'……… mère', choix:['ma','mon'], ok:['ma'], rep:'ma mère'},
+  {g:'Cours 5 · La famille', consigne:COMP, texte:'Karim a vingt ans.<br>→ ……… a vingt ans.', choix:['Elle','Il'], ok:['Il'], rep:'Il a vingt ans.'},
+  {g:'Cours 5 · La famille', consigne:COMP, texte:'Sana a dix ans.<br>→ ……… a dix ans.', choix:['Elle','Il'], ok:['Elle'], rep:'Elle a dix ans.'},
+  {g:'Cours 5 · La famille', consigne:CTR, texte:'اسم أبي سمير.', choix:['Ma mère s’appelle Samir.','Mon père s’appelle Samir.','Mon frère s’appelle Samir.'], ok:['Mon père s’appelle Samir.'], rep:'Mon père s’appelle Samir.'},
+  {g:'Cours 5 · La famille', consigne:CTR, texte:'عمرها أربعون سنة.', choix:['Elle a quarante ans.','Il a quarante ans.','Elle est quarante ans.'], ok:['Elle a quarante ans.'], rep:'Elle a quarante ans.'},
+  {g:'Cours 5 · La famille', consigne:'Tu es Amal. Clique sur le bon mot · أنتِ أمل. اختاري', texte:FAM + 'Mon frère s’appelle ………', choix:['Samir','Karim','Sana'], ok:['Karim'], rep:'Mon frère s’appelle Karim.'},
+  {g:'Cours 5 · La famille', consigne:'Tu es Amal. Clique sur le bon mot · أنتِ أمل. اختاري', texte:FAM + 'Ma mère s’appelle ………', choix:['Leïla','Sana','Amal'], ok:['Leïla'], rep:'Ma mère s’appelle Leïla.'},
+  {g:'Cours 5 · La famille', consigne:QCM, texte:'« Comment s’appelle ta sœur ? »<br>La réponse = ?', choix:['Mon père s’appelle Samir.','Ma sœur s’appelle Sana.','J’habite à Gaza.'], ok:['Ma sœur s’appelle Sana.'], rep:'Ma sœur s’appelle Sana.'},
+  /* Traduction (écrire) */
+  {g:'Cours 5 · Traduction', consigne:TR, texte:'أسكن في غزة.', ok:['J’habite à Gaza.'], rep:'J’habite à Gaza.'},
+  {g:'Cours 5 · Traduction', consigne:TR, texte:'أبي', ok:['mon père'], rep:'mon père'},
+  {g:'Cours 5 · Traduction', consigne:TR, texte:'أختي', ok:['ma sœur','ma soeur'], rep:'ma sœur'},
+  {g:'Cours 5 · Traduction', consigne:TR, texte:'ما عنوانكِ؟', ok:['Quelle est ton adresse ?'], rep:'Quelle est ton adresse ?'},
+  {g:'Cours 5 · Traduction', consigne:TR, texte:'اسم أمي ليلى.', ok:['Ma mère s’appelle Leïla.','Ma mère s’appelle Leila.','Ma mère s’appelle Layla.'], rep:'Ma mère s’appelle Leïla.'},
+  {g:'Cours 5 · Traduction', consigne:TR, texte:'عمره عشرون سنة.', ok:['Il a vingt ans.','Il a 20 ans.'], rep:'Il a vingt ans.'}
 ];
 
 var THEMES = [
-  ['p. 3 · Saluer (ex. 1)', '☀️🌙 Bonjour ou Bonsoir ?', 'صباحًا أم مساءً؟'],
-  ['p. 3 · Saluer', '👋 Les salutations', 'التحيات'],
-  ['p. 4', '💬 Le dialogue : Omar et Sami', 'الحوار'],
-  ['p. 5', '🪪 Comment tu t’appelles ?', 'ما اسمكِ؟'],
-  ['p. 6 · Épeler', '🔤 Épeler un prénom', 'تهجئة الاسم'],
-  ['p. 6 · Les lettres', '🔤 Les lettres pièges', 'حروف صعبة'],
-  ['p. 7', '❓ Comment vas-tu ?', 'كيف حالكِ؟'],
-  ['p. 8 · Les nombres', '🔢 Les nombres', 'الأرقام'],
-  ['p. 8 · Tu as quel âge', '⏳ Tu as quel âge ?', 'كم عمركِ؟'],
-  ['p. 9', '✋ Me présenter', 'أقدّم نفسي'],
-  ['p. 10', '🏛️ À l’accueil de la mairie', 'في استقبال البلدية'],
+  ['Révision', '🔁 Révision', 'مراجعة'],
+  ['Cours 5 · Où habites-tu', '🏙️ Où habites-tu ?', 'أين تسكنين؟'],
+  ['Cours 5 · L’adresse', '🏠 L’adresse', 'العنوان'],
+  ['Cours 5 · La famille', '🌳 La famille', 'العائلة'],
+  ['Cours 5 · Traduction', '🌍 Traduction', 'الترجمة'],
   ['Questions libres', '✏️ Question du professeur', 'سؤال المعلّمة']];
 function themeDe(g){ for (var i = 0; i < THEMES.length; i++) if (String(g).indexOf(THEMES[i][0]) === 0) return { fr: THEMES[i][1], ar: THEMES[i][2] }; return { fr: g, ar: '' }; }
 function pageDe(g){ var m = /^p\. (\d+)/.exec(g || ''); return m ? +m[1] : 0; }
@@ -220,7 +192,7 @@ function prof(){
       + '<div class="code">' + code + '</div><div class="ar" style="font-size:22px">رمز الصف</div></div>'
       + '<div class="carte"><b>Connectées : ' + n + '</b><div class="eleves" style="margin-top:8px">'
       + (n ? Object.keys(eleves).map(function(k){ return '<span>' + esc(eleves[k]) + '</span>'; }).join('') : '<span class="petit" style="background:none">Personne pour le moment…</span>') + '</div></div>'
-      + '<div class="cols"><div class="carte liste"><b>Les questions</b> <span class="petit">(manuel p. 3 à 10)</span>';
+      + '<div class="cols"><div class="carte liste"><b>Les questions</b> <span class="petit">(cours 5)</span>';
     var g = '';
     QUESTIONS.concat(libres).forEach(function(q, i){
       if (q.g !== g){ g = q.g; h += '<div class="petit" style="margin-top:10px">' + esc(g) + '</div>'; }
