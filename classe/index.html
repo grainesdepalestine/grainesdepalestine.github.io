@@ -192,7 +192,7 @@ function prof(){
       h += '<button data-i="' + i + '" class="' + (cur && cur.i === i ? 'active' : faites[i] ? 'faite' : '') + '"><span class="t">' + (i+1) + '.</span> ' + q.texte.replace(/<br>.*/,'') + (q.dire ? ' <span class="petit">💬</span>' : '') + '</button>';
     });
     h += '<div class="petit" style="margin-top:12px">Question libre (réponses acceptées séparées par /)</div>'
-      + '<input id="lq" placeholder="Phrase ou mot à traduire" style="font-size:17px;margin-top:4px"><input id="lr" placeholder="Réponse 1 / réponse 2" style="font-size:17px;margin-top:6px">'
+      + '<input id="lc" placeholder="Consigne (facultatif : sinon « Traduis en français »)" style="font-size:17px;margin-top:4px"><input id="lq" placeholder="La question : phrase ou mot" style="font-size:17px;margin-top:6px"><input id="lr" placeholder="Réponse 1 / réponse 2" style="font-size:17px;margin-top:6px">'
       + '<button id="lgo" style="background:var(--vert);color:#fff;margin-top:6px;text-align:center;font-weight:700">Ajouter et envoyer</button></div>';
     h += '<div class="carte">';
     if (!cur) h += '<p class="attente">Clique sur une question à gauche pour l’envoyer sur les téléphones.</p>';
@@ -214,7 +214,7 @@ function prof(){
     var b;
     if ((b = document.getElementById('lgo'))) b.onclick = function(){ var t = document.getElementById('lq').value.trim(), r = document.getElementById('lr').value.trim(); if(!t || !r) return;
       var oks = r.split('/').map(function(x){ return x.trim(); }).filter(Boolean);
-      libres.push({ g:'Questions libres', consigne: isAr(t) ? TR : 'Réponds en français · أجيبي بالفرنسية', texte: esc(t), ok: oks, rep: oks[0] }); lancer(QUESTIONS.length + libres.length - 1, libres[libres.length-1]); };
+      var lc = document.getElementById('lc').value.trim(); libres.push({ g:'Questions libres', consigne: lc || (isAr(t) ? TR : 'Réponds en français · أجيبي بالفرنسية'), texte: esc(t), ok: oks, rep: oks[0] }); lancer(QUESTIONS.length + libres.length - 1, libres[libres.length-1]); };
     if ((b = document.getElementById('corr'))) b.onclick = corriger;
     if ((b = document.getElementById('ouvrir'))) b.onclick = function(){ cur.ouvert = true; envoyer('q', payloadQ()); rendu(); };
     if ((b = document.getElementById('suiv'))) b.onclick = function(){ var t = QUESTIONS.concat(libres), i = cur.i + 1; if (i < t.length) lancer(i, t[i]); };
