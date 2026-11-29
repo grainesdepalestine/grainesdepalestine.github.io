@@ -117,6 +117,7 @@ footer{border-top:1px solid var(--line);padding-top:12px;font-size:.9rem;color:#
 table.voc{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:1.05rem}
 table.voc td{padding:4px 6px;border-bottom:1px solid var(--line)}
 table.voc td.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right;color:var(--forest)}
+.dictee.mot input{width:200px;font-size:1.6rem}
 .astuce{background:#fff4d6;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:1.1rem}
 </style>
 <body>
@@ -262,6 +263,14 @@ table.voc td.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:r
     <h2><span class="n">7</span><span>🔤 Écoute et clique sur la lettre.<span class="ar" lang="ar">استمعي واضغطي على الحرف.</span></span></h2>
     <p class="consigne ar" lang="ar">الحروف الـ ٢٦ كلها، واحدًا بعد واحد. اضغطي على 🔊 ثم اختاري الحرف الذي سمعتِه. لكِ ٣ محاولات لكل حرف.</p>
     <div class="jeu" id="jeuLettres"></div>
+  </section>
+
+  <section class="carte" data-k="bonus">
+    <h2><span class="n">⭐</span><span>Bonus : traduis en français.<span class="ar" lang="ar">إضافي: ترجمي إلى الفرنسية.</span></span></h2>
+    <p class="consigne ar" lang="ar">١. اكتبي الكلمة بالفرنسية. لكِ ٣ محاولات.</p>
+    <div class="jeu" id="jeuTrad"></div>
+    <p class="consigne ar" lang="ar">٢. اختاري الترجمة الصحيحة. لكِ ٣ محاولات.</p>
+    <div class="jeu" id="jeuBonusQ"></div>
   </section>
 
   <section class="envoi">
@@ -479,6 +488,64 @@ table.voc td.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:r
     suivant();
   });
 
+  // ⭐ bonus 1 : traduction écrite arabe → français (jeudi, dimanche)
+  (function(){
+    var box = document.getElementById("jeuTrad"), cle = "bonusT";
+    var MOTS = [{ ar: "الخميس", ok: "jeudi" }, { ar: "الأحد", ok: "dimanche" }];
+    function net(s){ return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[.!?,;:]/g, "").replace(/^le\s+/, "").replace(/\s+/g, " ").trim(); }
+    function presque(a, b){
+      if (a.length === b.length && a.split("").sort().join("") === b.split("").sort().join("")) return true;
+      var m = [], i, j; for (i = 0; i <= a.length; i++){ m[i] = [i]; } for (j = 0; j <= b.length; j++) m[0][j] = j;
+      for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i-1][j] + 1, m[i][j-1] + 1, m[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      return m[a.length][b.length] <= 2;
+    }
+    function fin(){
+      box.innerHTML = ""; var r = R[cle];
+      box.appendChild(el("p", "fin", "✓ " + r.score + " / " + r.total + '<span lang="ar">انتهى التمرين!</span>'));
+      var re = el("button", "refaire", "↻ Recommencer"); re.onclick = function(){ delete R[cle]; save(); go(); }; box.appendChild(re);
+    }
+    function go(){
+      if (R[cle] && R[cle].fini) return fin();
+      var qs = shuffle(MOTS), i = 0, score = 0;
+      function q(){
+        if (i >= qs.length){ R[cle] = { fini: true, score: score, total: qs.length }; save(); return fin(); }
+        box.innerHTML = ""; var Q = qs[i], essais = 0, fini = false;
+        box.appendChild(el("p", "compteur", (i + 1) + " / " + qs.length));
+        box.appendChild(el("p", "question", '<span class="pic">📅</span><span class="arq" lang="ar">' + Q.ar + "</span>"));
+        var f = el("form", "dictee mot"), inp = document.createElement("input"), ok = el("button", "", "OK");
+        inp.autocomplete = "off"; inp.autocapitalize = "off"; inp.spellcheck = false; inp.lang = "fr"; f.appendChild(inp); f.appendChild(ok); box.appendChild(f);
+        var msg = el("p", "msg", ""); box.appendChild(msg);
+        f.onsubmit = function(e){
+          e.preventDefault(); if (fini) return;
+          var v = net(inp.value); if (!v) return;
+          essais++;
+          if (v === Q.ok){ fini = true; inp.style.borderColor = "var(--leaf)"; msg.innerHTML = "✓"; bip(true); score++; setTimeout(function(){ i++; q(); }, 900); return; }
+          bip(false);
+          if (essais >= 3){ fini = true; msg.innerHTML = '👉 <b style="font-size:1.6rem">' + Q.ok + "</b>"; setTimeout(function(){ i++; q(); }, 2200); return; }
+          msg.innerHTML = presque(v, Q.ok)
+            ? 'Tu y es presque ! Regarde bien les lettres.<br><span lang="ar">اقتربتِ! انتبهي إلى الحروف.</span>'
+            : 'Essaie encore.<br><span lang="ar">حاولي مرة أخرى.</span>';
+        };
+      }
+      q();
+    }
+    go();
+  })();
+
+  // ⭐ bonus 2 : QCM une fille, un garçon, un peu (+ jeudi, dimanche)
+  var BONUS = [
+    { ar: "بنت", ok: "une fille", opts: ["une fille", "un garçon", "un peu"] },
+    { ar: "ولد", ok: "un garçon", opts: ["un garçon", "une fille", "un peu"] },
+    { ar: "قليلًا", ok: "un peu", opts: ["un peu", "une fille", "un garçon"] },
+    { ar: "الخميس", ok: "jeudi", opts: ["jeudi", "dimanche", "un peu"] },
+    { ar: "الأحد", ok: "dimanche", opts: ["dimanche", "jeudi", "une fille"] }
+  ];
+  quiz(document.getElementById("jeuBonusQ"), "bonusQ", function(){
+    return shuffle(BONUS).map(function(x){ return { ar: x.ar, ok: x.ok, opts: x.opts.slice(), classe: "phrases" }; });
+  }, function(box, Q){
+    box.appendChild(el("p", "question", '<span class="pic">⭐</span><span class="arq" lang="ar">' + Q.ar + "</span>"));
+  });
+
   // récap + WhatsApp
   var prenom = document.getElementById("prenom");
   try { prenom.value = localStorage.getItem("gdp-prenom") || ""; } catch (e) {}
@@ -486,7 +553,7 @@ table.voc td.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:r
     var q = function(k){ return R[k] && R[k].fini ? "fait ✓ (" + R[k].score + "/" + R[k].total + ")" : "pas fait"; };
     var c = function(k){ return R[k] ? "fait ✓" : "pas fait"; };
     return "1. Nombres appris : " + c("apprendre") + "\n2. Écoute 1 à 10 : " + q("ecoute10") + "\n3. Écoute 17 à 49 : " + q("ecoute49") + "\n4. Nombres en chiffres : " + q("dictee") +
-      "\n5. Ma présentation : " + c("presentation") + "\n6. La famille : " + q("famille") + "\n7. Lettres : " + q("lettres26");
+      "\n5. Ma présentation : " + c("presentation") + "\n6. La famille : " + q("famille") + "\n7. Lettres : " + q("lettres26") + "\n⭐ Bonus : " + (R.bonusT && R.bonusT.fini && R.bonusQ && R.bonusQ.fini ? "fait ✓ (" + (R.bonusT.score + R.bonusQ.score) + "/" + (R.bonusT.total + R.bonusQ.total) + ")" : (R.bonusT || R.bonusQ ? "pas fini" : "pas fait"));
   }
   function majEnvoi(){
     var p = prenom.value.trim(), t = texte();
@@ -501,7 +568,7 @@ table.voc td.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:r
   function maj(){
     var cartes = [].slice.call(document.querySelectorAll(".carte")), n = 0;
     cartes.forEach(function(c){
-      var k = c.dataset.k, kk = k === "lettres" ? "lettres26" : k, f = !!(R[kk] && (R[kk] === true || R[kk].fini));
+      var k = c.dataset.k, kk = k === "lettres" ? "lettres26" : k, f = k === "bonus" ? !!(R.bonusT && R.bonusT.fini && R.bonusQ && R.bonusQ.fini) : !!(R[kk] && (R[kk] === true || R[kk].fini));
       c.classList.toggle("fait", f); if (f) n++;
       var ok = c.querySelector(".ok"); if (ok && ok.dataset.html) ok.innerHTML = f ? '✓ C’est fait !<span lang="ar">أحسنتِ!</span>' : ok.dataset.html;
     });
