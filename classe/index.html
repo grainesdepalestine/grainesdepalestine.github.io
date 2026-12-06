@@ -84,12 +84,12 @@ function juger(txt, oks){
 var isAr = function(s){ return /[؀-ۿ]/.test(s); };
 var client = supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:false }, realtime:{ params:{ eventsPerSecond: 20 } } });
 
-/* ───────── Questions du cours 6 (dimanche 6/12/2026) : révision, manuel p. 17 Les sons, p. 10 Ma famille (mon/ma, il/elle, ton/ta), traduction.
+/* ───────── Questions du cours 6 (dimanche 6/12/2026) : révision, manuel jours, p. 17 sons ou/on + écoute O E U OU ON, plus/moins, p. 10 Ma famille (mon/ma, il/elle, ton/ta), traduction.
    Les questions du cours 5 sont gardées dans cours-fle/cours5-29-11/questions5.js */
 var TR = 'Traduis en français · ترجمي إلى الفرنسية',
     QCM = 'Clique sur la bonne réponse · اختاري الجواب الصحيح', CTR = 'Clique sur la bonne traduction · اختاري الترجمة الصحيحة',
     COMP = 'Complète · أكملي', ECN = '🎧 Écoute et clique sur le nombre · استمعي واختاري الرقم',
-    SON = '🎧 Écoute le mot. Quel son ? · استمعي إلى الكلمة: أيّ صوت؟', VOIT = 'Quel son vois-tu en rouge ? · أيّ صوت باللون الأحمر؟';
+    SON = '🎧 Écoute le mot. Quel son ? · استمعي إلى الكلمة: أيّ صوت؟';
 function R(m, s){ return m.replace(s, '<b style="color:#c8213f">' + s + '</b>'); }
 var QUESTIONS = [
   /* Révision */
@@ -99,17 +99,28 @@ var QUESTIONS = [
   {g:'Révision', consigne:ECN, texte:'🎧', dire:'dix-huit', choix:['18','8','28'], ok:['18'], rep:'18 (dix-huit)'},
   {g:'Révision', consigne:'🎧 Écoute le calcul. Écris la réponse en chiffres · استمعي واكتبي الجواب', texte:'🎧 ➕', dire:'vingt plus vingt, égal ?', ok:['40','quarante'], rep:'20 + 20 = 40'},
   {g:'Révision', consigne:QCM, texte:'Quelle phrase est juste ?<br>أيّ جملة صحيحة؟', choix:['Je suis 18 ans.','J’ai 18 ans.'], ok:['J’ai 18 ans.'], rep:'J’ai 18 ans.'},
-  /* Manuel p. 17 : Les sons */
-  {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'vous', choix:['ou','on','oi'], ok:['ou'], rep:'vous → ou'},
-  {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'pardon', choix:['ou','on','oi'], ok:['on'], rep:'pardon → on'},
-  {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'moi', choix:['ou','on','oi'], ok:['oi'], rep:'moi → oi'},
-  {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'bonjour', choix:['ou','on','oi'], ok:['ou','on'], rep:'bonjour → on + ou (les deux !)'},
-  {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'toi', choix:['ou','on','oi'], ok:['oi'], rep:'toi → oi'},
-  {g:'p. 17 · Les sons', consigne:'🎧 Écoute et clique sur le mot · استمعي واختاري الكلمة', texte:'🎧', dire:'vous', choix:['vous','tu'], ok:['vous'], rep:'vous (ou ≠ u)'},
-  {g:'p. 17 · Les sons', consigne:'🎧 Écoute et clique sur le mot · استمعي واختاري الكلمة', texte:'🎧', dire:'tu', choix:['vous','tu'], ok:['tu'], rep:'tu (ou ≠ u)'},
-  {g:'p. 17 · Les sons', consigne:VOIT, texte:R('aussi','au'), choix:['au = o','ai = è','oi'], ok:['au = o'], rep:'aussi : au = o'},
-  {g:'p. 17 · Les sons', consigne:VOIT, texte:R('français','ai'), choix:['au = o','ai = è','oi'], ok:['ai = è'], rep:'français : ai = è'},
-  {g:'p. 17 · Les sons', consigne:QCM, texte:'Quel mot a le son <b>oi</b> ?<br>أيّ كلمة فيها صوت oi؟', choix:['vous','bonsoir','aussi'], ok:['bonsoir'], rep:'bonsoir'},
+  /* Les jours */
+  {g:'Les jours', consigne:CTR, texte:'الجمعة', choix:['jeudi','vendredi','mercredi'], ok:['vendredi'], rep:'vendredi'},
+  {g:'Les jours', consigne:CTR, texte:'الاثنين', choix:['lundi','mardi','samedi'], ok:['lundi'], rep:'lundi'},
+  {g:'Les jours', consigne:QCM, texte:'Après mardi ?<br>بعد mardi؟', choix:['lundi','mercredi','jeudi'], ok:['mercredi'], rep:'mercredi'},
+  {g:'Les jours', consigne:QCM, texte:'Avant dimanche ?<br>قبل dimanche؟', choix:['samedi','lundi','vendredi'], ok:['samedi'], rep:'samedi'},
+  {g:'Les jours', consigne:'🎧 Écoute et clique sur le jour · استمعي واختاري اليوم', texte:'🎧', dire:'mercredi', choix:['mardi','mercredi','vendredi'], ok:['mercredi'], rep:'mercredi'},
+  /* Manuel p. 17 : les sons ou, on + écoute O E U OU ON */
+  {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'vous', choix:['ou','on'], ok:['ou'], rep:'vous → ou'},
+  {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'pardon', choix:['ou','on'], ok:['on'], rep:'pardon → on'},
+  {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'nous', choix:['ou','on'], ok:['ou'], rep:'nous → ou'},
+  {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'non', choix:['ou','on'], ok:['on'], rep:'non → on'},
+  {g:'p. 17 · Les sons (à l’oreille)', consigne:OEU, texte:'🎧', dire:'u (le son seul)', choix:['O','E','U','OU','ON'], ok:['U'], rep:'U'},
+  {g:'p. 17 · Les sons (à l’oreille)', consigne:OEU, texte:'🎧', dire:'e (le son seul)', choix:['O','E','U','OU','ON'], ok:['E'], rep:'E'},
+  {g:'p. 17 · Les sons (à l’oreille)', consigne:OEU, texte:'🎧', dire:'lou', choix:['O','E','U','OU','ON'], ok:['OU'], rep:'lou → OU'},
+  {g:'p. 17 · Les sons (à l’oreille)', consigne:OEU, texte:'🎧', dire:'bu', choix:['O','E','U','OU','ON'], ok:['U'], rep:'bu → U'},
+  {g:'p. 17 · Les sons (à l’oreille)', consigne:OEU, texte:'🎧', dire:'lon', choix:['O','E','U','OU','ON'], ok:['ON'], rep:'lon → ON'},
+  {g:'p. 17 · Les sons (à l’oreille)', consigne:OEU, texte:'🎧', dire:'tu', choix:['O','E','U','OU','ON'], ok:['U'], rep:'tu → U'},
+  {g:'p. 17 · Les sons (à l’oreille)', consigne:OEU, texte:'🎧', dire:'deux', choix:['O','E','U','OU','ON'], ok:['E'], rep:'deux → E'},
+  /* plus / moins */
+  {g:'Plus et moins', consigne:'🎧 Écoute le calcul. Écris la réponse en chiffres · استمعي واكتبي الجواب', texte:'🎧 ➖', dire:'dix moins deux, égal ?', ok:['8','huit'], rep:'10 − 2 = 8'},
+  {g:'Plus et moins', consigne:'🎧 Écoute le calcul. Écris la réponse en chiffres · استمعي واكتبي الجواب', texte:'🎧 ➖', dire:'quarante moins un, égal ?', ok:['39','trente-neuf'], rep:'40 − 1 = 39'},
+  {g:'Plus et moins', consigne:CTR, texte:'الحافلة أبطأ من القطار.', choix:['Le bus est plus rapide que le train.','Le bus est moins rapide que le train.'], ok:['Le bus est moins rapide que le train.'], rep:'Le bus est moins rapide que le train.'},
   /* Manuel p. 10 : Ma famille */
   {g:'p. 10 · Ma famille', consigne:QCM, texte:'mère, c’est … ?<br>mère مذكّر أم مؤنّث؟', choix:['♂ مذكّر','♀ مؤنّث'], ok:['♀ مؤنّث'], rep:'♀ mère = مؤنّث'},
   {g:'p. 10 · Ma famille', consigne:QCM, texte:'frère, c’est … ?<br>frère مذكّر أم مؤنّث؟', choix:['♂ مذكّر','♀ مؤنّث'], ok:['♂ مذكّر'], rep:'♂ frère = مذكّر'},
@@ -130,7 +141,9 @@ var QUESTIONS = [
 
 var THEMES = [
   ['Révision', '🔁 Révision', 'مراجعة'],
+  ['Les jours', '📅 Les jours', 'أيام الأسبوع'],
   ['p. 17', '🔤 Les sons', 'الأصوات'],
+  ['Plus et moins', '🧮 Plus et moins', 'زائد وناقص'],
   ['p. 10', '🌳 Ma famille', 'عائلتي'],
   ['Traduction', '🌍 Traduction', 'الترجمة'],
   ['Questions libres', '✏️ Question du professeur', 'سؤال المعلّمة']];
