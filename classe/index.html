@@ -100,6 +100,16 @@ var QUESTIONS = [
   {g:'Révision', consigne:ECN, texte:'🎧', dire:'six', choix:['6','7','16'], ok:['6'], rep:'6 (six)'},
   {g:'Révision', consigne:CTR, texte:'الأربعاء', choix:['mardi','mercredi','vendredi'], ok:['mercredi'], rep:'mercredi'},
   {g:'Révision', consigne:QCM, texte:'Après jeudi ?<br>بعد jeudi؟', choix:['mercredi','vendredi','samedi'], ok:['vendredi'], rep:'vendredi'},
+  /* Matin et soir : Bonjour / Bonsoir + jours (idée d’Alice, 13/12) */
+  {g:'Matin et soir', consigne:QCM, texte:'☀️ le matin (الصباح) → Bonjour !<br>🌙 le soir (المساء) → Bonsoir !<br><br>Le soir, tu dis… ?', choix:['Bonjour !','Bonsoir !'], ok:['Bonsoir !'], rep:'🌙 le soir → Bonsoir !'},
+  {g:'Matin et soir', consigne:QCM, texte:'☀️ Le matin, tu dis… ?<br>في الصباح تقولين…؟', choix:['Bonsoir !','Bonjour !'], ok:['Bonjour !'], rep:'☀️ le matin → Bonjour !'},
+  {g:'Matin et soir', consigne:CTR, texte:'الاثنين صباحًا', choix:['lundi soir','lundi matin','mardi matin'], ok:['lundi matin'], rep:'lundi matin'},
+  {g:'Matin et soir', consigne:CTR, texte:'الثلاثاء مساءً', choix:['mardi soir','mercredi soir','mardi matin'], ok:['mardi soir'], rep:'mardi soir'},
+  {g:'Matin et soir', consigne:CTR, texte:'الأربعاء صباحًا', choix:['mercredi matin','vendredi matin','mercredi soir'], ok:['mercredi matin'], rep:'mercredi matin'},
+  {g:'Matin et soir', consigne:CTR, texte:'الجمعة مساءً', choix:['jeudi soir','vendredi matin','vendredi soir'], ok:['vendredi soir'], rep:'vendredi soir'},
+  {g:'Matin et soir', consigne:CTR, texte:'السبت صباحًا', choix:['samedi matin','dimanche matin','samedi soir'], ok:['samedi matin'], rep:'samedi matin'},
+  {g:'Matin et soir', consigne:CTR, texte:'الأحد مساءً', choix:['lundi soir','dimanche soir','dimanche matin'], ok:['dimanche soir'], rep:'dimanche soir'},
+  {g:'Matin et soir', consigne:QCM, texte:'🌙 jeudi soir : tu dis… ?<br>مساء الخميس تقولين…؟', choix:['Bonjour !','Bonsoir !'], ok:['Bonsoir !'], rep:'jeudi soir → Bonsoir !'},
   /* Manuel p. 17 : oi, au, ai */
   {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'toi', choix:['ou','on','oi'], ok:['oi'], rep:'toi → oi'},
   {g:'p. 17 · Les sons', consigne:SON, texte:'🎧', dire:'vous', choix:['ou','on','oi'], ok:['ou'], rep:'vous → ou'},
@@ -141,6 +151,7 @@ var QUESTIONS = [
 
 var THEMES = [
   ['Révision', '🔁 Révision', 'مراجعة'],
+  ['Matin et soir', '☀️🌙 Matin et soir', 'الصباح والمساء'],
   ['p. 17', '🔤 Les sons', 'الأصوات'],
   ['p. 10', '🌳 Ma famille', 'عائلتي'],
   ['p. 14', '👉 Les pronoms', 'الضمائر'],
