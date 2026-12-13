@@ -84,7 +84,7 @@ function juger(txt, oks){
 var isAr = function(s){ return /[؀-ۿ]/.test(s); };
 var client = supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:false }, realtime:{ params:{ eventsPerSecond: 20 } } });
 
-/* ───────── Questions du cours 7 (dimanche 13/12/2026, 2 h) : révision (nombres, jours), p. 17 sons oi/au/ai, p. 10 Ma famille, p. 13 J’ai ou Je suis, p. 14 pronoms, p. 16 être et avoir, traduction.
+/* ───────── Questions du cours 7 (dimanche 13/12/2026, 2 h) : révision (nombres, jours), p. 17 sons oi/au/ai, p. 10 Ma famille, p. 14 pronoms, p. 16 être et avoir, traduction.
    Les questions du cours 6 sont gardées dans cours-fle/cours6-06-12/questions6.js */
 var TR = 'Traduis en français · ترجمي إلى الفرنسية',
     QCM = 'Clique sur la bonne réponse · اختاري الجواب الصحيح', CTR = 'Clique sur la bonne traduction · اختاري الترجمة الصحيحة',
@@ -118,11 +118,6 @@ var QUESTIONS = [
   {g:'p. 10 · Ma famille (ton / ta)', consigne:COMP, texte:'Comment s’appelle ……… mère ?', choix:['ton','ta'], ok:['ta'], rep:'ta mère'},
   {g:'p. 10 · Ma famille (ton / ta)', consigne:COMP, texte:'Comment s’appelle ……… père ?', choix:['ton','ta'], ok:['ton'], rep:'ton père'},
   {g:'p. 10 · Ma famille (ton / ta)', consigne:CTR, texte:'ما اسم أخيكِ؟', choix:['Comment s’appelle ta sœur ?','Comment s’appelle ton frère ?','Comment t’appelles-tu ?'], ok:['Comment s’appelle ton frère ?'], rep:'Comment s’appelle ton frère ?'},
-  /* Manuel p. 13 : J’ai ou Je suis ? */
-  {g:'p. 13 · J’ai ou Je suis', consigne:COMP, texte:'……… 18 ans.', choix:['Je suis','J’ai'], ok:['J’ai'], rep:'J’ai 18 ans.'},
-  {g:'p. 13 · J’ai ou Je suis', consigne:COMP, texte:'……… palestinienne.', choix:['J’ai','Je suis'], ok:['Je suis'], rep:'Je suis palestinienne.'},
-  {g:'p. 13 · J’ai ou Je suis', consigne:COMP, texte:'……… fatiguée.', choix:['Je suis','J’ai'], ok:['Je suis'], rep:'Je suis fatiguée.'},
-  {g:'p. 13 · J’ai ou Je suis', consigne:QCM, texte:'Quel mot est bien écrit ?<br>أيّ كلمة مكتوبة صحيحًا؟', choix:['gaza','Gaza'], ok:['Gaza'], rep:'Gaza (majuscule · حرف كبير)'},
   /* Manuel p. 14 : les pronoms */
   {g:'p. 14 · Les pronoms', consigne:CTR, texte:'نحن', choix:['nous','vous','ils'], ok:['nous'], rep:'nous'},
   {g:'p. 14 · Les pronoms', consigne:CTR, texte:'هي', choix:['il','elle','elles'], ok:['elle'], rep:'elle'},
@@ -148,7 +143,6 @@ var THEMES = [
   ['Révision', '🔁 Révision', 'مراجعة'],
   ['p. 17', '🔤 Les sons', 'الأصوات'],
   ['p. 10', '🌳 Ma famille', 'عائلتي'],
-  ['p. 13', '💡 J’ai ou Je suis ?', 'J’ai أم Je suis؟'],
   ['p. 14', '👉 Les pronoms', 'الضمائر'],
   ['p. 16', '✏️ être et avoir', 'فعلا être و avoir'],
   ['Traduction', '🌍 Traduction', 'الترجمة'],
