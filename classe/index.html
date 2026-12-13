@@ -60,6 +60,18 @@ body.prof main{max-width:1500px}
 .bonne{font-size:30px}
 .man{margin-top:14px}.man summary{cursor:pointer;font-weight:700;color:#1f3d33;font-size:19px;padding:6px 0}.man img{width:100%;border-radius:10px;border:1px solid #d6e2dc;margin-top:6px}
 .dire{border:0;width:100%;text-align:left;cursor:pointer;background:var(--jaune);border-radius:12px;padding:8px 12px;font-size:20px;margin-top:8px}
+.jx h3{margin:12px 0 6px;font-size:17px;color:var(--fonce);display:flex;justify-content:space-between;gap:6px}
+.jg{display:grid;gap:6px}
+.jg button{background:#eaf3ee;border:2px solid transparent;padding:6px 2px;font-size:16px;font-weight:400;color:#151a18;border-radius:10px;line-height:1.2;text-align:center}
+.jg button.sel{border-color:var(--vert);background:#cfe9dc;font-weight:700}
+.jg .e{display:block;font-size:24px}.jg small{display:block;font-size:13px;color:var(--gris)}
+.jm{color:#7a7a7a}
+.jag{margin-top:14px;border-top:3px solid var(--fonce);padding-top:8px}.jag h3{margin:0 0 6px;font-size:18px}
+.jli{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;background:#f3f7f5;margin:0 0 5px;font-size:17px}
+.jfam{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.jfam button{text-align:left;padding:6px 8px;border:2px solid #d5e2dc;background:#f3f7f5;font-size:16px;font-weight:400;border-radius:12px;color:#151a18}
+.jfam .moi{grid-column:1/-1;background:#e3eefb}.jfam .sel{border-color:var(--vert);box-shadow:0 0 0 2px var(--vert)}
+.jfam .qui{font-weight:700}.jfam .v{display:flex;gap:8px;font-size:15px;margin-top:2px}.jfam .v span{background:#fff;border-radius:6px;padding:0 6px}
 table{border-collapse:collapse;width:100%;font-size:22px}td{padding:6px 8px;border-bottom:1px solid #e3ebe7}
 </style>
 </head>
@@ -159,7 +171,86 @@ var QUESTIONS = [
   {g:'Traduction', consigne:TR, texte:'نحن', ok:['nous'], rep:'nous'}
 ];
 
+/* ═════════ JEUX : Mon agenda + La famille de Karim (13/12/2026) */
+var JOURS = [['lundi','الاثنين'],['mardi','الثلاثاء'],['mercredi','الأربعاء'],['jeudi','الخميس'],['vendredi','الجمعة'],['samedi','السبت'],['dimanch[e]','الأحد']];
+var MOIS = [['novembr[e]','نوفمبر'],['décembr[e]','ديسمبر']];
+var LIEUX = [['🏛️','la mairi[e]','البلدية'],['🎓','l’université','الجامعة'],['🏥','l’[h]ôpital','المستشفى'],['🩺','le docteur','الطبيب'],
+  ['💊','la pharmaci[e]','الصيدلية'],['🏢','la préfectur[e]','المحافظة'],['🏦','la banqu[e]','البنك'],['📮','la post[e]','البريد'],['🚉','la gar[e]','محطة القطار']];
+function G(s){ return String(s).replace(/\[([^\]]+)\]/g, '<span class="jm">$1</span>'); }
+function P(s){ return String(s).replace(/[\[\]]/g, ''); }
+var AGC = 'Écoute et clique : le jour, le nombre, le mois, le lieu · استمعي واختاري: اليوم، الرقم، الشهر، المكان';
+function RDV(k, j, n, m, l, phrase){ var t = P(JOURS[j][0]) + ' ' + n + ' ' + P(MOIS[m][0]) + ' · ' + P(LIEUX[l][1]);
+  return { g:'Mon agenda', jeu:'agenda', consigne:AGC, texte:'📓 Mon agenda', lib:'📓 Rendez-vous ' + k + ' ' + LIEUX[l][0], dire:phrase, ok:[t], rep:t.replace(/^./, function(c){ return c.toUpperCase(); }) }; }
+var FAMK = [
+  {qui:'Karim', ar:'كريم', moi:true, p:'Karim', a:20},
+  {qui:'♀ sa mère', ar:'أمّه', p:'Miriam', a:50},
+  {qui:'♂ son père', ar:'أبوه', p:'Mohamed', a:52},
+  {qui:'♀ sa petit[e] sœur', ar:'أخته الصغيرة', p:'?', a:18},
+  {qui:'♂ son grand frère', ar:'أخوه الكبير', p:'?', a:22}];
+var JEUX = [
+  RDV(1, 0, 26, 0, 0, 'Lundi 26 novembre, rendez-vous à la mairie.'),
+  RDV(2, 1, 22, 1, 2, 'Mardi 22 décembre, rendez-vous à l’hôpital.'),
+  RDV(3, 4, 9, 0, 1, 'Vendredi 9 novembre, rendez-vous à l’université.'),
+  RDV(4, 3, 30, 1, 3, 'Jeudi 30 décembre, rendez-vous chez le docteur.'),
+  RDV(5, 2, 18, 1, 4, 'Mercredi 18 décembre, rendez-vous à la pharmacie.'),
+  RDV(6, 6, 20, 0, 6, 'Dimanche 20 novembre, rendez-vous à la banque.'),
+  { g:'La famille de Karim', jeu:'famille', consigne:'Touche une personne, puis choisis son prénom et son âge · اختاري شخصًا، ثم اسمه وعمره', texte:'🌳 La famille de Karim', lib:'🌳 La famille de Karim (texte à lire)',
+    dire:'Karim a 20 ans. Sa mère s’appelle Miriam et elle a 50 ans. Son père s’appelle Mohamed et il a 52 ans. Il a une petite sœur de 18 ans et un grand frère de 22 ans.',
+    data:{ fam:FAMK, prenoms:['Karim','Miriam','Mohamed','Omar','Leïla','Samir','Sana','Amal','?'] },
+    ok:[FAMK.map(function(f){ return f.p + ' ' + f.a; }).join(' · ')],
+    rep:'Karim : 20 ans · sa mère : Miriam, 50 ans · son père : Mohamed, 52 ans · sa petite sœur : 18 ans · son grand frère : 22 ans' }];
+QUESTIONS = JEUX.concat(QUESTIONS);
+function jugerJeu(t, q){ if (t === q.ok[0]) return 'ok';
+  var a = q.jeu === 'agenda' ? t.replace(' · ', ' ').split(' ') : t.split(' · '), b = q.jeu === 'agenda' ? q.ok[0].replace(' · ', ' ').split(' ') : q.ok[0].split(' · '), n = 0;
+  if (q.jeu === 'agenda') { a = a.slice(0, 3).concat([a.slice(3).join(' ')]); b = b.slice(0, 3).concat([b.slice(3).join(' ')]); }
+  b.forEach(function(x, i){ if (a[i] === x) n++; }); return n >= b.length - 2 && n >= 3 ? 'presque' : 'ko'; }
+function agendaCle(){ return 'gdp-agenda-' + new Date().toDateString(); }
+function agendaHtml(){ var l = []; try { l = JSON.parse(localStorage.getItem(agendaCle()) || '[]'); } catch(e){}
+  return '<div class="jag"><h3>📓 Mon agenda <span class="ar">مفكّرتي</span></h3>' + (l.length ? l.map(function(x){ return '<div class="jli"><span style="font-size:22px">' + x.e + '</span><span>' + x.h + '</span></div>'; }).join('') : '<p class="petit">Pas encore de rendez-vous.</p>') + '</div>'; }
+function jeuEleve(h, q, envoyer){
+  if (q.jeu === 'agenda') {
+    var c = { j:null, n:null, m:null, l:null };
+    var dessine = function(){
+      function b(t, v, lab){ return '<button class="' + (c[t] === v ? 'sel' : '') + '" data-t="' + t + '" data-v="' + v + '">' + lab + '</button>'; }
+      var x = h + '<div class="jx">'
+        + '<h3>📅 Le jour <span class="ar">اليوم</span></h3><div class="jg" style="grid-template-columns:repeat(4,1fr)">' + JOURS.map(function(j, i){ return b('j', i, G(j[0])); }).join('') + '</div>'
+        + '<h3>🔢 Le nombre <span class="ar">الرقم</span></h3><div class="jg" style="grid-template-columns:repeat(7,1fr)">' + Array.apply(null, Array(31)).map(function(_, i){ return b('n', i + 1, i + 1); }).join('') + '</div>'
+        + '<h3>🗓️ Le mois <span class="ar">الشهر</span></h3><div class="jg" style="grid-template-columns:1fr 1fr">' + MOIS.map(function(m, i){ return b('m', i, G(m[0]) + '<small class="ar">' + m[1] + '</small>'); }).join('') + '</div>'
+        + '<h3>📍 Le lieu <span class="ar">المكان</span></h3><div class="jg" style="grid-template-columns:repeat(3,1fr)">' + LIEUX.map(function(l, i){ return b('l', i, '<span class="e">' + l[0] + '</span>' + G(l[1]) + '<small class="ar">' + l[2] + '</small>'); }).join('') + '</div>'
+        + '<button class="gros" id="jval"' + (c.j === null || c.n === null || c.m === null || c.l === null ? ' disabled' : '') + '>✅ J’écris dans mon agenda · <span class="ar">أكتب في مفكّرتي</span></button></div></div>' + agendaHtml();
+      el(x);
+      app.querySelectorAll('.jg button').forEach(function(bt){ bt.onclick = function(){ c[bt.dataset.t] = +bt.dataset.v; dessine(); }; });
+      document.getElementById('jval').onclick = function(){
+        var l = []; try { l = JSON.parse(localStorage.getItem(agendaCle()) || '[]'); } catch(e){}
+        l.push({ e:LIEUX[c.l][0], h:'<b>' + G(JOURS[c.j][0]) + ' ' + c.n + ' ' + G(MOIS[c.m][0]) + '</b> · ' + G(LIEUX[c.l][1]) });
+        try { localStorage.setItem(agendaCle(), JSON.stringify(l)); } catch(e){}
+        envoyer(P(JOURS[c.j][0]) + ' ' + c.n + ' ' + P(MOIS[c.m][0]) + ' · ' + P(LIEUX[c.l][1])); };
+    };
+    dessine(); return;
+  }
+  var F = q.data.fam, PR = q.data.prenoms, cur = 0, r = F.map(function(){ return {}; });
+  function age(x){ return (x.d || 0) + (x.u || 0); }
+  var dessineF = function(){
+    var x = r[cur];
+    var h2 = h + '<div class="jx"><div class="jfam">' + F.map(function(f, i){ var y = r[i];
+        return '<button class="' + (f.moi ? 'moi ' : '') + (i === cur ? 'sel' : '') + '" data-f="' + i + '"><div class="qui">' + G(f.qui) + ' <small class="ar">' + f.ar + '</small></div><div class="v"><span>' + (y.p ? (y.p === '?' ? '?' : esc(y.p)) : 'prénom') + '</span><span>' + (age(y) || '…') + ' ans</span></div></button>'; }).join('') + '</div>'
+      + '<h3>✍️ Le prénom <span class="ar">الاسم</span></h3><div class="jg" style="grid-template-columns:repeat(3,1fr)">' + PR.map(function(p){ return '<button class="' + (x.p === p ? 'sel' : '') + '" data-p="' + esc(p) + '">' + (p === '?' ? 'Je ne sais pas' : esc(p)) + '</button>'; }).join('') + '</div>'
+      + '<h3>🔢 L’âge <span class="ar">العمر</span></h3><div class="jg" style="grid-template-columns:repeat(6,1fr)">' + [10,20,30,40,50,60].map(function(d){ return '<button class="' + (x.d === d ? 'sel' : '') + '" data-d="' + d + '">' + d + '</button>'; }).join('') + '</div>'
+      + '<div class="jg" style="grid-template-columns:repeat(5,1fr);margin-top:6px">' + [0,1,2,3,4,5,6,7,8,9].map(function(u){ return '<button class="' + (x.u === u ? 'sel' : '') + '" data-u="' + u + '">+ ' + u + '</button>'; }).join('') + '</div>'
+      + '<p class="petit">52 = 50 + 2 · cinquante-deux</p>'
+      + '<button class="gros" id="jval">✅ Vérifier ma famille · <span class="ar">تحقّقي</span></button></div></div>';
+    el(h2);
+    app.querySelectorAll('.jfam button').forEach(function(bt){ bt.onclick = function(){ cur = +bt.dataset.f; dessineF(); }; });
+    app.querySelectorAll('.jg button').forEach(function(bt){ bt.onclick = function(){
+      if (bt.dataset.p !== undefined) x.p = bt.dataset.p; if (bt.dataset.d !== undefined) x.d = +bt.dataset.d; if (bt.dataset.u !== undefined) x.u = +bt.dataset.u; dessineF(); }; });
+    document.getElementById('jval').onclick = function(){ envoyer(r.map(function(y){ return (y.p || '—') + ' ' + (age(y) || '—'); }).join(' · ')); };
+  };
+  dessineF();
+}
+
 var THEMES = [
+  ['Mon agenda', '📓 Mon agenda', 'مفكّرتي'],
+  ['La famille de Karim', '🌳 La famille de Karim', 'عائلة كريم'],
   ['Révision', '🔁 Révision', 'مراجعة'],
   ['Remets dans l’ordre', '🧩 Remets dans l’ordre', 'رتّبي الكلمات'],
   ['Matin et soir', '☀️🌙 Matin et soir', 'الصباح والمساء'],
@@ -192,13 +283,14 @@ function prof(){
       x = '<div class="carte">' + bandeau(themeDe(q.g)) + '<p class="consigne">' + esc(q.consigne) + '</p><div class="texte' + (isAr(q.texte) ? ' ar' : '') + '">' + q.texte + '</div>';
       if (montre) x += '<div class="msg ok">✅ La bonne réponse · <span class="ar">الجواب الصحيح</span><br><b class="bonne">' + esc(q.rep) + '</b></div></div><p class="attente">⏳ <span class="ar">انتظري السؤال التالي…</span></p>';
       else if (!cur.ouvert) x += '<div class="msg presque" style="font-size:28px">🎧 Écoute bien ! · <span class="ar">استمعي جيدًا!</span><br><span style="font-size:20px">Les réponses arrivent… · <span class="ar">الخيارات قادمة…</span></span></div>' + '</div>';
+      else if (q.jeu) x += '<p class="petit">' + (q.jeu === 'agenda' ? '📅 Tableaux : jour · nombre · mois · lieu, puis « J’écris dans mon agenda »' : '🌳 Les 5 personnes : prénom + âge (dizaines + unités)') + '</p></div>';
       else if (q.choix) x += '<div class="choix">' + q.choix.map(function(c){ return '<button>' + esc(c) + '</button>'; }).join('') + '</div></div>';
       else x += '<input placeholder="…"><button class="gros">Envoyer · <span class="ar">أرسلي</span></button></div>';
     }
     return '<div class="telbloc"><h3>📱 Ce que voient les élèves</h3><div class="tel"><div class="ecran">' + x + '</div></div>'
       + (cur && !montre ? '<p class="petit">Après leur clic : « ✅ Envoyé ! Attends… »</p>' : '') + '</div>';
   }
-  function payloadQ(){ return cur ? { id:cur.id, page:pageDe(cur.q.g), theme:themeDe(cur.q.g), consigne:cur.q.consigne, texte:cur.q.texte, choix:cur.q.choix||null, ferme: !cur.ouvert } : null; }
+  function payloadQ(){ return cur ? { id:cur.id, page:pageDe(cur.q.g), theme:themeDe(cur.q.g), consigne:cur.q.consigne, texte:cur.q.texte, choix:cur.q.choix||null, ferme: !cur.ouvert, jeu:cur.q.jeu||null, data:cur.q.data||null } : null; }
   var derCorr = null; setInterval(function(){ if (cur && montre && derCorr && derCorr.id === cur.id) envoyer('corr', derCorr); else if (cur && !montre) envoyer('q', payloadQ()); }, 4000);
   function lancer(i, q){ qid++; cur = { id: qid, i: i, q: q, ouvert: !q.dire }; reps = {}; montre = false; faites[i] = 1; envoyer('q', payloadQ()); rendu(); }
   function corriger(){
@@ -216,11 +308,11 @@ function prof(){
       + '<div class="code">' + code + '</div><div class="ar" style="font-size:22px">رمز الصف</div></div>'
       + '<div class="carte"><b>Connectées : ' + n + '</b><div class="eleves" style="margin-top:8px">'
       + (n ? Object.keys(eleves).map(function(k){ return '<span>' + esc(eleves[k]) + '</span>'; }).join('') : '<span class="petit" style="background:none">Personne pour le moment…</span>') + '</div></div>'
-      + '<div class="cols"><div class="carte liste"><b>Les questions</b> <span class="petit">(cours 5)</span>';
+      + '<div class="cols"><div class="carte liste"><b>Les questions</b> <span class="petit">(cours 7)</span>';
     var g = '';
     QUESTIONS.concat(libres).forEach(function(q, i){
       if (q.g !== g){ g = q.g; h += '<div class="petit" style="margin-top:10px">' + esc(g) + '</div>'; }
-      h += '<button data-i="' + i + '" class="' + (cur && cur.i === i ? 'active' : faites[i] ? 'faite' : '') + '"><span class="t">' + (i+1) + '.</span> ' + q.texte.replace(/<br>.*/,'') + (q.dire ? ' <span class="petit">💬</span>' : '') + '</button>';
+      h += '<button data-i="' + i + '" class="' + (cur && cur.i === i ? 'active' : faites[i] ? 'faite' : '') + '"><span class="t">' + (i+1) + '.</span> ' + (q.lib || q.texte).replace(/<br>.*/,'') + (q.dire ? ' <span class="petit">💬</span>' : '') + '</button>';
       if (i >= QUESTIONS.length) h += '<button data-del="' + (i - QUESTIONS.length) + '" style="background:none;border:0;color:#c8213f;font-size:15px;padding:2px 6px;margin:-2px 0 6px;text-align:left;cursor:pointer">🗑️ Supprimer cette question</button>';
     });
     h += '<div class="petit" style="margin-top:12px">Question libre (réponses acceptées séparées par /)</div>'
@@ -261,7 +353,7 @@ function prof(){
   }
   ch.on('presence', { event:'sync' }, function(){ nomsEleves(); rendu(); })
     .on('broadcast', { event:'r' }, function(m){ var p = m.payload; if (!cur || p.id !== cur.id || montre) return;
-      if (reps[p.sid]) return; reps[p.sid] = { nom:p.nom, txt:p.txt, t:Date.now(), j: cur.q.libre ? (/\bans?\b/.test(norm(p.txt)) ? 'ok' : 'presque') : juger(p.txt, cur.q.ok) }; rendu(); })
+      if (reps[p.sid]) return; reps[p.sid] = { nom:p.nom, txt:p.txt, t:Date.now(), j: cur.q.jeu ? jugerJeu(p.txt, cur.q) : cur.q.libre ? (/\bans?\b/.test(norm(p.txt)) ? 'ok' : 'presque') : juger(p.txt, cur.q.ok) }; rendu(); })
     .on('broadcast', { event:'hello' }, function(){ if (cur && montre && derCorr) envoyer('corr', derCorr); else if (cur) envoyer('q', payloadQ()); })
     .subscribe(function(st){ if (st === 'SUBSCRIBED') ch.track({ nom:'prof' }); });
   rendu();
@@ -292,6 +384,7 @@ function eleve(){
     function question(){
       var h = '<div class="carte">' + bandeau(q.theme) + '<p class="consigne">' + esc(q.consigne) + '</p><div class="texte' + (isAr(q.texte) ? ' ar' : '') + '">' + q.texte + '</div>';
       if (q.ferme) { el(h + '<div class="msg presque" style="font-size:28px">🎧 Écoute bien ! · <span class="ar">استمعي جيدًا!</span><br><span style="font-size:20px">Les réponses arrivent… · <span class="ar">الخيارات قادمة…</span></span></div>' + '</div>'); return; }
+      if (q.jeu) { jeuEleve(h, q, envoyer); return; }
       if (q.choix) h += '<div class="choix">' + q.choix.map(function(c, i){ return '<button data-c="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>';
       else h += '<input id="t" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…"><button class="gros" id="env">Envoyer · <span class="ar">أرسلي</span></button>';
       el(h + manuel(q.page, true) + '</div>');
@@ -310,7 +403,7 @@ function eleve(){
         else if (j === 'ko') h = '<div class="msg ko">Ce n’est pas ça. · <span class="ar">ليس هذا.</span></div>';
         else h = '';
         h += (mien ? '<div class="mien">Ta réponse · <span class="ar">جوابكِ</span> : ' + esc(mien) + '</div>' : '')
-          + '<div class="msg ok">✅ La bonne réponse · <span class="ar">الجواب الصحيح</span><br><b class="bonne">' + esc(p.rep) + '</b></div>';
+          + '<div class="msg ok">✅ La bonne réponse · <span class="ar">الجواب الصحيح</span><br><b class="bonne">' + esc(p.rep) + '</b></div>' + (q.jeu === 'agenda' ? agendaHtml() : '');
         el('<div class="carte">' + bandeau(q.theme) + '<p class="consigne">' + esc(q.consigne) + '</p><div class="texte' + (isAr(q.texte) ? ' ar' : '') + '">' + q.texte + '</div>' + h + manuel(q.page, false) + '</div><p class="attente">⏳ <span class="ar">انتظري السؤال التالي…</span></p>'); })
       .on('presence', { event:'sync' }, function(){ profVu = !!ch.presenceState().prof; })
       .subscribe(function(st){
