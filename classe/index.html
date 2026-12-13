@@ -100,6 +100,16 @@ var QUESTIONS = [
   {g:'Révision', consigne:ECN, texte:'🎧', dire:'six', choix:['6','7','16'], ok:['6'], rep:'6 (six)'},
   {g:'Révision', consigne:CTR, texte:'الأربعاء', choix:['mardi','mercredi','vendredi'], ok:['mercredi'], rep:'mercredi'},
   {g:'Révision', consigne:QCM, texte:'Après jeudi ?<br>بعد jeudi؟', choix:['mercredi','vendredi','samedi'], ok:['vendredi'], rep:'vendredi'},
+  /* Remets dans l’ordre (Alice, 13/12) : phrases déjà vues */
+  {g:'Remets dans l’ordre', consigne:'Remets les mots dans l’ordre. Écris la phrase. · رتّبي الكلمات واكتبي الجملة', texte:'🧩 appelle · Je · Amal · m’', ok:['Je m\u2019appelle Amal.'], rep:'Je m’appelle Amal.'},
+  {g:'Remets dans l’ordre', consigne:'Remets les mots dans l’ordre. Écris la phrase. · رتّبي الكلمات واكتبي الجملة', texte:'🧩 ans · J’ · 18 · ai', ok:['J\u2019ai 18 ans.'], rep:'J’ai 18 ans.'},
+  {g:'Remets dans l’ordre', consigne:'Remets les mots dans l’ordre. Écris la phrase. · رتّبي الكلمات واكتبي الجملة', texte:'🧩 vas-tu · Comment · ?', ok:['Comment vas-tu ?'], rep:'Comment vas-tu ?'},
+  {g:'Remets dans l’ordre', consigne:'Remets les mots dans l’ordre. Écris la phrase. · رتّبي الكلمات واكتبي الجملة', texte:'🧩 palestinienne · suis · Je', ok:['Je suis palestinienne.'], rep:'Je suis palestinienne.'},
+  {g:'Remets dans l’ordre', consigne:'Remets les mots dans l’ordre. Écris la phrase. · رتّبي الكلمات واكتبي الجملة', texte:'🧩 Gaza · J’habite · à', ok:['J\u2019habite à Gaza.'], rep:'J’habite à Gaza.'},
+  {g:'Remets dans l’ordre', consigne:'Remets les mots dans l’ordre. Écris la phrase. · رتّبي الكلمات واكتبي الجملة', texte:'🧩 père · Mon · Samir · s’appelle', ok:['Mon père s\u2019appelle Samir.'], rep:'Mon père s’appelle Samir.'},
+  {g:'Remets dans l’ordre', consigne:'Remets les mots dans l’ordre. Écris la phrase. · رتّبي الكلمات واكتبي الجملة', texte:'🧩 t’appelles · Comment · tu · ?', ok:['Comment tu t\u2019appelles ?'], rep:'Comment tu t’appelles ?'},
+  {g:'Remets dans l’ordre', consigne:'Remets les mots dans l’ordre. Écris la phrase. · رتّبي الكلمات واكتبي الجملة', texte:'🧩 mère · s’appelle · Comment · ta · ?', ok:['Comment s\u2019appelle ta mère ?'], rep:'Comment s’appelle ta mère ?'},
+  {g:'Remets dans l’ordre', consigne:'Remets les mots dans l’ordre. Écris la phrase. · رتّبي الكلمات واكتبي الجملة', texte:'🧩 a · Elle · ans · 40', ok:['Elle a 40 ans.'], rep:'Elle a 40 ans.'},
   /* Matin et soir : Bonjour / Bonsoir + jours (idée d’Alice, 13/12) */
   {g:'Matin et soir', consigne:QCM, texte:'☀️ le matin (الصباح) → Bonjour !<br>🌙 le soir (المساء) → Bonsoir !<br><br>Le soir, tu dis… ?', choix:['Bonjour !','Bonsoir !'], ok:['Bonsoir !'], rep:'🌙 le soir → Bonsoir !'},
   {g:'Matin et soir', consigne:QCM, texte:'☀️ Le matin, tu dis… ?<br>في الصباح تقولين…؟', choix:['Bonsoir !','Bonjour !'], ok:['Bonjour !'], rep:'☀️ le matin → Bonjour !'},
@@ -151,6 +161,7 @@ var QUESTIONS = [
 
 var THEMES = [
   ['Révision', '🔁 Révision', 'مراجعة'],
+  ['Remets dans l’ordre', '🧩 Remets dans l’ordre', 'رتّبي الكلمات'],
   ['Matin et soir', '☀️🌙 Matin et soir', 'الصباح والمساء'],
   ['p. 17', '🔤 Les sons', 'الأصوات'],
   ['p. 10', '🌳 Ma famille', 'عائلتي'],
